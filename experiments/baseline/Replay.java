@@ -30,7 +30,7 @@ public final class Replay {
         "neutral_x_px","neutral_y_px","w","h","view_w","view_h","has_target","feature","scene",
         "mean_luma","clipped_fraction","symmetry","side_contrast","vertical_contrast","roll_deg",
         "neutral_anchor_x","neutral_anchor_y","neutral_left","neutral_top","neutral_right","neutral_bottom",
-        "natural_x","natural_y","released_target_x","released_target_y",
+        "natural_x","natural_y","released_anchor_x","released_anchor_y","released_target_x","released_target_y",
         "native_current_cost","native_thirds_cost","native_center_cost","native_goal",
         "native_goal_crop_x_px","native_goal_crop_y_px","native_goal_in_source"
     };
@@ -45,7 +45,7 @@ public final class Replay {
     private static final class Access {
         final Class<?> track;
         final Field active;
-        final Method cost, third, room;
+        final Method cost, third, room, fromBox, findRegion, chooseGoal;
         final Map<String,Field> fields = new LinkedHashMap<>();
         Access() throws ReflectiveOperationException {
             track=Class.forName("dev.stillpoint.camera.Coach$Track");
@@ -53,7 +53,12 @@ public final class Replay {
             cost=Coach.class.getDeclaredMethod("compositionCost",track,float.class,float.class,float.class,float.class);
             third=Coach.class.getDeclaredMethod("thirdOrCenter",float.class,float.class);
             room=Coach.class.getDeclaredMethod("withRoom",float.class,float.class,float.class);
-            cost.setAccessible(true); third.setAccessible(true); room.setAccessible(true);
+            fromBox=Coach.class.getDeclaredMethod("fromBox",Coach.Subject.class);
+            findRegion=Coach.class.getDeclaredMethod("findRegion");
+            chooseGoal=Coach.class.getDeclaredMethod("chooseGoal",track,track);
+            for (Method method : new Method[]{cost,third,room,fromBox,findRegion,chooseGoal}) {
+                method.setAccessible(true);
+            }
             for (String name : new String[]{"x","y","top","bottom","left","right","goalX","goalY"})
                 fields.put(name,field(track,name));
             for (String name : new String[]{"mean","symmetry","sideContrast","verticalContrast"})
@@ -66,6 +71,17 @@ public final class Replay {
         float third(float x,float previous) throws ReflectiveOperationException { return (float)third.invoke(null,x,previous); }
         float room(float x,float leading,float trailing) throws ReflectiveOperationException {
             return (float)room.invoke(null,x,leading,trailing);
+        }
+        Object rawTrack(Coach coach,Coach.Result result,Coach.Subject subject,Object previous)
+                throws ReflectiveOperationException {
+            // Only called for confirmed region/subject targets. Those results require two sightings,
+            // so the first observation is the previous track accepted by chooseGoal.
+            Object raw = result.feature.equals("subject") ? fromBox.invoke(null,subject) : findRegion.invoke(coach);
+            if (raw == null || previous == null) throw new IllegalStateException("Confirmed track unavailable");
+            chooseGoal.invoke(coach,raw,previous);
+            if (value(raw,"goalX") != result.targetX || value(raw,"goalY") != result.targetY)
+                throw new IllegalStateException("Reconstructed goal differs from actual Coach result");
+            return raw;
         }
         float cost(Coach coach,Object t,float x,float y,float naturalX,float naturalY) throws ReflectiveOperationException {
             return (float)cost.invoke(coach,t,x,y,naturalX,naturalY);
@@ -239,16 +255,16 @@ public final class Replay {
                 f.w,f.h,result.hasTarget?1:0,result.feature,result.scene,api.value(coach,"mean"),result.clippedFraction,
                 api.value(coach,"symmetry"),api.value(coach,"sideContrast"),api.value(coach,"verticalContrast"),result.rollDegrees);
         if (!result.hasTarget) { row.put("reason","no_stable_anchor"); return; }
-        put(row,"neutral_anchor_x neutral_anchor_y released_target_x released_target_y",
+        put(row,"released_anchor_x released_anchor_y released_target_x released_target_y",
                 result.anchorX,result.anchorY,result.targetX,result.targetY);
         if (!result.feature.equals("region") && !result.feature.equals("subject")) { row.put("reason","non_translation_cost_path"); return; }
 
-        Object track=api.active.get(coach);
+        Object track=api.rawTrack(coach,result,secondBox,previous);
         Geometry g=new Geometry(api,track,previousX,previousY,result.feature.equals("subject") && secondBox!=null && "Portrait".equals(secondBox.scene));
-        double nativeCropX=p.nx+(g.x-result.targetX)*p.w, nativeCropY=p.ny+(g.y-result.targetY)*p.h;
+        double nativeCropX=p.nx+(result.anchorX-result.targetX)*p.w, nativeCropY=p.ny+(result.anchorY-result.targetY)*p.h;
         boolean inSource=nativeCropX>=0 && nativeCropY>=0 && nativeCropX+p.w<=src.getWidth() && nativeCropY+p.h<=src.getHeight();
-        put(row,"neutral_left neutral_top neutral_right neutral_bottom natural_x natural_y",
-                g.l,g.t,g.r,g.b,g.idealX,g.idealY);
+        put(row,"neutral_anchor_x neutral_anchor_y neutral_left neutral_top neutral_right neutral_bottom natural_x natural_y",
+                g.x,g.y,g.l,g.t,g.r,g.b,g.idealX,g.idealY);
         put(row,"native_current_cost native_thirds_cost native_center_cost native_goal native_goal_crop_x_px native_goal_crop_y_px native_goal_in_source",
                 api.cost(coach,track,g.x,g.y,g.idealX,g.idealY),api.cost(coach,track,g.idealX,g.idealY,g.idealX,g.idealY),
                 api.cost(coach,track,g.centerX,g.idealY,g.idealX,g.idealY),nativeGoal(result,g),nativeCropX,nativeCropY,inSource?1:0);

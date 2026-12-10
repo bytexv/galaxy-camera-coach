@@ -81,6 +81,15 @@ with tempfile.TemporaryDirectory(prefix="stillpoint-check-") as tmp:
         sem={r["scene_id"]:r for r in csv.DictReader(f,delimiter="\t")}
     assert sem["flat"]["feature"]=="subject" and sem["flat"]["second_subject"]=="Portrait"
     assert abs(float(sem["flat"]["natural_y"])-1/3)<1e-6
+    # Shift the revalidated subject while retaining identity; the app smooths its displayed
+    # anchor after ranking. The second raw measurement must remain the cost input.
+    track.write_text(header+"5\tflat\tPortrait\t0.33\t0.3\t0.63\t0.76\n")
+    subprocess.run(command+["--subjects",str(detect),"--tracks",str(track)],check=True)
+    with out.open() as f:
+        shifted=next(r for r in csv.DictReader(f,delimiter="\t") if r["scene_id"]=="flat")
+    assert math.isclose(float(shifted["neutral_anchor_x"]),.48,abs_tol=1e-6)
+    assert .38 < float(shifted["released_anchor_x"]) < .48
+    assert math.isclose(float(shifted["a_anchor_x"]),.48+8/96,abs_tol=1e-6)
     track.write_text(header)
     subprocess.run(command+["--subjects",str(detect),"--tracks",str(track)],check=True)
     with out.open() as f:
