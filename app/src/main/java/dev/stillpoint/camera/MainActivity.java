@@ -57,6 +57,9 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
     private final Handler main = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
     private CameraSession camera;
+    private UpdateCheck updates;
+    private GlassMaterial.Palette palette;
+    private boolean updatesForeground, delayedUpdateCheck, updateIndicator, reducedTransparency;
     private CameraSession.State state;
     private Coach.Result result;
     private PreviewView preview;
@@ -103,6 +106,7 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         grid=prefs.getBoolean("grid",false);
         audio=prefs.getBoolean("audio",false) && granted(Manifest.permission.RECORD_AUDIO);
         chosenLook=prefs.getString("look","Automatic");
+        updates=new UpdateCheck(this,this::onUpdateCheckChanged);
         buildView();
         camera=new CameraSession(this,preview,this);
         camera.setCoachEnabled(guides);
@@ -162,11 +166,11 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         overlay.guides(guides,grid);
 
         FrameLayout.LayoutParams utilPos=new FrameLayout.LayoutParams(WRAP,dp(48),Gravity.TOP|Gravity.END);
-        utilPos.setMargins(dp(12),dp(8),dp(12),0); finder.addView(utilities,utilPos);
+        utilPos.setMargins(dp(12),dp(8),dp(12),0); captureFrame.addView(utilities,utilPos);
         recordBadge=label("",13,PAPER,true); recordBadge.setBackground(shape(0xdf521813,20,0));
         recordBadge.setPadding(dp(10),dp(5),dp(10),dp(5)); recordBadge.setVisibility(View.GONE);
         FrameLayout.LayoutParams recPos=new FrameLayout.LayoutParams(WRAP,WRAP,Gravity.TOP|Gravity.START);
-        recPos.setMargins(dp(12),dp(12),0,0); finder.addView(recordBadge,recPos);
+        recPos.setMargins(dp(12),dp(12),0,0); captureFrame.addView(recordBadge,recPos);
 
         card=vertical(); card.setGravity(Gravity.CENTER_VERTICAL);
         card.setMinimumHeight(dp(48)); card.setFocusable(true);
@@ -183,7 +187,7 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         reason=label("",14,PAPER,false); reason.setPadding(0,dp(3),0,0); card.addView(reason);
         options=label("",14,MUTED,false); options.setPadding(0,dp(6),0,0);
         card.addView(options); options.setVisibility(View.GONE);
-        finder.addView(card);
+        captureFrame.addView(card);
         card.setOnClickListener(v->{
             if(state!=null && !state.ready && !state.busy) { camera.start(); return; }
             if(result!=null) {
@@ -196,7 +200,7 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         zooms=horizontal(); zooms.setGravity(Gravity.CENTER);
         zoomScroll.addView(zooms); zoomScroll.setVisibility(View.GONE);
         FrameLayout.LayoutParams zp=new FrameLayout.LayoutParams(WRAP,dp(48),Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL);
-        finder.addView(zoomScroll,zp);
+        captureFrame.addView(zoomScroll,zp);
 
         permission=new FrameLayout(this); permission.setBackgroundColor(0xff1e1e20);
         LinearLayout permissionContent=vertical(); permissionContent.setGravity(Gravity.CENTER);
@@ -329,10 +333,17 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         }
     }
     @Override protected void onResume(){
-        super.onResume(); resumed=true; applyAccessibility();
+        super.onResume(); resumed=true; updatesForeground=true; applyAccessibility();
+        checkUpdatesWhileActive.run();
         if(camera!=null) startIfPermitted();
         if(!granted(Manifest.permission.RECORD_AUDIO)) audio=false;
         if(overlay!=null) { renderState(); if(state!=null && state.recording) timer.run(); }
+    }
+    @Override protected void onPause() {
+        updatesForeground=false;
+        main.removeCallbacks(checkUpdatesWhileActive);
+        refreshUpdateIndicator();
+        super.onPause();
     }
     @Override protected void onStop() {
         resumed=false;
@@ -342,6 +353,7 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
     }
     @Override protected void onDestroy() {
         started=false; main.removeCallbacksAndMessages(null);
+        if(updates!=null) updates.close();
         if(camera!=null) camera.close();
         super.onDestroy();
     }
@@ -439,6 +451,8 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         }
         if(allowed && started) permission.setVisibility(View.GONE);
         updateZoom(ready && !busy); renderCoach(); renderLook();
+        refreshUpdateIndicator();
+        if(delayedUpdateCheck && !busy && updatesForeground) checkUpdatesWhileActive.run();
     }
 
     private void renderControls(boolean allowed,boolean ready,boolean busy,boolean recording){
@@ -449,8 +463,8 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         pro.setTextColor(proEnabled?ACCENT:PAPER);
         enable(photoTab,ready && !busy); enable(videoTab,ready && !busy);
         photoTab.setSelected(!video); videoTab.setSelected(video);
-        photoTab.setBackground(ripple(!video?(contrast?0xff53504b:0xff373633):Color.TRANSPARENT,26));
-        videoTab.setBackground(ripple(video?(contrast?0xff53504b:0xff373633):Color.TRANSPARENT,26));
+        photoTab.setBackground(!video?glassButton(26):ripple(Color.TRANSPARENT,26));
+        videoTab.setBackground(video?glassButton(26):ripple(Color.TRANSPARENT,26));
         photoTab.setTextColor(!video?ACCENT:MUTED); videoTab.setTextColor(video?ACCENT:MUTED);
         lookOrSound.setText(video?(audio?"Sound":"Silent"):"Looks");
         lookOrSound.setContentDescription(video?(audio?"Mute video microphone":"Enable video microphone"):"Choose photo look");
@@ -491,7 +505,7 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
             TextView chip=button(name,"Zoom "+name,v->{ if(state!=null && state.ready && !state.busy) camera.setZoom(ratio); });
             chip.setTextSize(13); chip.setTextColor(selected?ACCENT:PAPER);
             chip.setSelected(selected);
-            chip.setBackground(ripple(selected?(contrast?0xff58544e:0xfc373733):Color.TRANSPARENT,24));
+            chip.setBackground(selected?glassButton(24):ripple(Color.TRANSPARENT,24));
             zooms.addView(chip,new LinearLayout.LayoutParams(dp(48),dp(48)));
         }
     }
@@ -699,7 +713,7 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         drawer.setBackgroundColor(0x38000000);
         drawer.setOnClickListener(v->closeDrawer());
         LinearLayout panel=vertical(); panel.setClickable(true); panel.setPadding(dp(16),0,dp(12),dp(8));
-        panel.setBackground(shape(contrast?0xff101011:0xff232324,22,contrast?0xffedece6:0xff555352));
+        panel.setBackground(palette.surface(GlassMaterial.Surface.PANEL,22));
         LinearLayout head=horizontal();
         TextView title=label("Camera settings",19,PAPER,true);
         head.addView(title,new LinearLayout.LayoutParams(0,dp(52),1));
@@ -747,6 +761,7 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         section("ACCESSIBILITY");
         preferenceRow("Reduce motion","reduceMotion");
         preferenceRow("High contrast","highContrast");
+        preferenceRow("Reduce transparency","reduceTransparency");
         section("MEDIA");
         groupNote("Originals stay in Gallery. Studio saves a separate edit.");
         settingAction("Photo Studio","Open",v->openStudio(),state==null || !state.busy);
@@ -756,6 +771,7 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
             try{ startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(videoUri),"video/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)); }
             catch(RuntimeException unavailable){ message("Open Movies / Stillpoint in your gallery to play this recording."); }
         },state==null || !state.busy);
+        updateRows();
         section("DEVELOPER MODE");
         settingToggle("Sign capture receipts",Provenance.enabled(this),v->{
             Provenance.setEnabled(this,!Provenance.enabled(this)); fillDrawer();
@@ -763,13 +779,81 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
         groupNote("Signs a local receipt for each new original or Studio export.");
         settingAction("Inspect capture","Open",v->{ closeDrawer(); startActivity(new Intent(this,VerificationActivity.class)); },state==null || !state.busy);
     }
+    private final Runnable checkUpdatesWhileActive=new Runnable(){
+        @Override public void run(){
+            main.removeCallbacks(this);
+            delayedUpdateCheck=false;
+            if(!updatesForeground || updates==null || !updates.automatic()) return;
+            if(state!=null && state.busy) {
+                delayedUpdateCheck=true;
+                return;
+            }
+            updates.checkIfDue();
+            main.postDelayed(this,24L*60*60*1000);
+        }
+    };
+
+    private void onUpdateCheckChanged(){
+        if(isDestroyed() || !updatesForeground) return;
+        refreshUpdateIndicator();
+        if(drawer!=null && (state==null || !state.busy)) fillDrawer();
+    }
+    private void refreshUpdateIndicator(){
+        if(settingsButton==null || updates==null) return;
+        boolean show=updatesForeground && (state==null || !state.busy)
+                && updates.snapshot().status==UpdateCheck.Status.AVAILABLE;
+        if(show==updateIndicator) return;
+        updateIndicator=show;
+        centerIcon(settingsButton,show?CameraGlyph.Shape.UPDATE_SETTINGS:CameraGlyph.Shape.SETTINGS,21,PAPER);
+        settingsButton.setContentDescription(show?"Open camera settings, update available":"Open camera settings");
+    }
+    private void updateRows(){
+        section("UPDATES");
+        groupNote("Camera and Studio work offline. Update checks contact GitHub for the latest stable release from bytexv/galaxy-camera-coach. GitHub receives your IP address and the app name StillpointUpdates. Camera frames, photos and recordings stay on your device.");
+        boolean idle=state==null || !state.busy;
+        UpdateCheck.State check=updates.snapshot();
+        settingAction("Automatic update checks",updates.automatic()?"On":"Off",v->{
+            if(state!=null && state.busy) return;
+            updates.setAutomatic(!updates.automatic());
+            checkUpdatesWhileActive.run();
+            fillDrawer();
+        },idle);
+        groupNote("When enabled, Stillpoint checks up to once a day while you use the app.");
+        boolean checking=check.status==UpdateCheck.Status.CHECKING;
+        settingAction("Check for updates",checking?"Checking…":"Check now",v->{
+            if(state==null || !state.busy) updates.checkNow();
+        },idle && !checking);
+        switch(check.status){
+            case CURRENT: groupNote("No newer stable release found."); break;
+            case UNAVAILABLE: groupNote("Couldn’t verify the release. You can try again later."); break;
+            case AVAILABLE:
+                groupNote("Version "+check.version+" is available on GitHub.");
+                settingAction("Open release in browser",check.version,v->openRelease(),idle);
+                break;
+            default: break;
+        }
+    }
+    private void openRelease(){
+        if(state!=null && state.busy) return;
+        UpdateCheck.State check=updates.snapshot();
+        if(check.status!=UpdateCheck.Status.AVAILABLE || check.releaseUrl.isEmpty()) return;
+        Intent web=new Intent(Intent.ACTION_VIEW,Uri.parse(check.releaseUrl));
+        web.addCategory(Intent.CATEGORY_BROWSABLE);
+        // Select a general web browser while delivering the verified GitHub URI to it.
+        Intent browser=new Intent(Intent.ACTION_VIEW,Uri.parse("https:"));
+        browser.addCategory(Intent.CATEGORY_BROWSABLE);
+        web.setSelector(browser);
+        try { startActivity(web); }
+        catch(android.content.ActivityNotFoundException missing){ message("Install or enable a web browser to open the release."); }
+    }
+
     private void section(String name){
         TextView title=label(name,11,contrast?PAPER:MUTED,true);
         title.setLetterSpacing(.075f); title.setPadding(dp(3),dp(12),0,dp(5));
         drawerRows.addView(title);
         drawerGroup=vertical();
         drawerGroup.setPadding(dp(12),0,dp(12),0);
-        drawerGroup.setBackground(shape(contrast?0xff161617:0xff2c2c2d,13,contrast?0xff83817b:0));
+        drawerGroup.setBackground(palette.surface(GlassMaterial.Surface.GROUP,13));
         drawerRows.addView(drawerGroup);
     }
     private void groupNote(String value){
@@ -804,19 +888,20 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
     private boolean appearanceSet;
     private void applyAccessibility(){
         if(overlay==null) return;
-        boolean motion=reduceMotion(this), high=highContrast(this);
-        if(appearanceSet && motion==reducedMotion && high==contrast) return;
-        appearanceSet=true; reducedMotion=motion; contrast=high;
+        GlassMaterial.Palette next=GlassMaterial.resolve(this);
+        boolean motion=reduceMotion(this), high=next.contrast, solid=next.solid;
+        if(appearanceSet && motion==reducedMotion && high==contrast && solid==reducedTransparency) return;
+        palette=next; appearanceSet=true; reducedMotion=motion; contrast=high; reducedTransparency=solid; lastChromeState=-1;
         overlay.accessibility(reducedMotion,contrast);
-        card.setBackground(shape(high?Color.BLACK:0xee202021,22,high?Color.WHITE:0x7c898780));
+        card.setBackground(palette.surface(GlassMaterial.Surface.FLOATING,22));
         cue.setTextColor(high?Color.WHITE:PAPER); more.setTextColor(high?Color.WHITE:MUTED);
-        utilities.setBackground(shape(high?Color.BLACK:0xd81c1c1d,25,high?Color.WHITE:0x52716f69));
-        zooms.setBackground(shape(high?Color.BLACK:0xdf202021,24,high?Color.WHITE:0x52716f69));
-        modes.setBackground(shape(high?Color.BLACK:0xff202021,26,high?Color.WHITE:0));
+        utilities.setBackground(palette.surface(GlassMaterial.Surface.FLOATING,25));
+        zooms.setBackground(palette.surface(GlassMaterial.Surface.FLOATING,24));
+        modes.setBackground(palette.surface(GlassMaterial.Surface.FLOATING,26));
         lastZoomSignature=-1;
         if(drawer!=null) {
             View panel=drawer.getChildAt(0);
-            panel.setBackground(shape(high?0xff101011:0xff232324,22,high?0xffedece6:0xff555352));
+            panel.setBackground(palette.surface(GlassMaterial.Surface.PANEL,22));
             if(reducedMotion) { panel.animate().cancel(); panel.setTranslationY(0); panel.setAlpha(1); }
         }
         if(reducedMotion) finishDrawerExit();
@@ -889,6 +974,10 @@ public final class MainActivity extends ComponentActivity implements CameraSessi
     private GradientDrawable shape(int fill,int rad,int border) {
         GradientDrawable bg=new GradientDrawable(); bg.setColor(fill); bg.setCornerRadius(dp(rad));
         if(border!=0)bg.setStroke(dp(1),border); return bg;
+    }
+    private RippleDrawable glassButton(int radius){
+        return new RippleDrawable(ColorStateList.valueOf(0x558f8d88),
+                palette.surface(GlassMaterial.Surface.SELECTED,radius),shape(Color.WHITE,radius,0));
     }
     private RippleDrawable ripple(int fill,int radius){
         return new RippleDrawable(ColorStateList.valueOf(0x447e7e7e),shape(fill,radius,0),shape(Color.WHITE,radius,0));

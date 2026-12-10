@@ -1,8 +1,37 @@
-# Release checks · Stillpoint 1.0.0
+# Release checks · Stillpoint 1.1.0
 
-This is a signed sideload test release. All Android checks below used emulators with synthetic camera scenes. Physical Samsung phones, foldable hinges and a Play Store distribution build have not been validated.
+The GitHub APK is a signed test build for Android 10 or later. Version 1.1.0 uses version code 2 and the same application ID and APK signing certificate as 1.0.0. Android's package installer supplies the final update confirmation.
 
-## Tested devices
+## Install and update checks for 1.1.0
+
+1. On a test phone with the 1.0.0 GitHub APK, enable signed capture receipts, choose a grid and take a photo. Record the photo digest and receipt signer shown in **Inspect capture**.
+2. Open the 1.1.0 release APK on the same phone and choose **Update** in the Android installer. Check the grid, open the earlier photo and verify the earlier receipt. Uninstalling would clear the local receipt key.
+3. Open camera settings and scroll to **Updates**. Automatic checks start off. **Check for updates** makes one request even when the switch is off. With automatic checks enabled, the app may check when the finder is active, up to once per day. Reopening the app during that interval should preserve the result or stay idle. A failed check can be retried manually.
+4. Disable Wi-Fi and mobile data. Use the shutter, record a clip, edit the photo in Studio and verify an original receipt. Try a manual update check and look for a retryable message. Reconnect when finished.
+5. Compare camera controls, the drawer and Studio with **Reduce transparency** on and off. Check high contrast. Both settings should leave the underlying saved media untouched.
+
+The updater reads metadata from the official GitHub repository. For a newer matching stable release, the app offers the release page in the browser. The chooser, browser or Android installer may ask for separate confirmation depending on the phone. The app does not use a package installation permission.
+
+## Results for the signed 1.1.0 APK
+
+| Test environment | Observed result |
+| --- | --- |
+| Android 15 / API 35, ARM64 emulator | Installed the published 1.0.0 APK, enabled the thirds grid and capture receipts, then shot a JPEG. Opened the 1.1.0 APK in Android Files, approved the source in system settings and tapped **Update**. The original install time, saved grid and receipt preferences, original JPEG digest, receipt signature and local signing-key fingerprint survived. The source installation permission was turned off again after the test. With airplane mode enabled, a 1280 × 960 original, separate 960 × 1280 Studio JPEG and silent 720 × 1280 H.264 clip (4.31 s, 26.9 fps) all decoded. The original retained its digest. A live manual check and opt-in persistence across a restart also passed. |
+| Android 13 / API 33, ARM64 emulator | Installed 1.1.0 over 1.0.0 using Android development tools. From the launcher, shot a photo, saved a separate Studio edit and recorded video. Android reported zero received and sent bytes for Stillpoint through those actions with automatic checks off. Enabling automatic checks initiated one live GitHub lookup. After that connection settled, toggling the switch and three subsequent cold launches within the daily interval produced zero additional app-UID bytes. A manual check with the network disconnected showed a retry message. Reconnecting and checking manually succeeded with automatic checks still off. |
+| Android 10 / API 29, ARM64 emulator | Opened the signed 1.1.0 app from the launcher and set Reduce transparency to Off. The camera cue still used the opaque graphite surface. A Studio instrumentation test measured alpha 255 on the floating control, verified the same preview after switching preferences and checked the corresponding exported pixels. |
+| Physical Samsung phones | Galaxy S26 Ultra, A-series, other S-series and foldables await physical-device testing. Emulator estimates do not establish on-device performance, camera quality or Samsung installer behavior. |
+
+- **49 release JVM tests passed.** These cover the existing camera, composition, looks and receipt behavior plus numeric version comparison and daily check eligibility.
+- **27 instrumentation cases passed together on the signed release on API 33.** The 19 updater cases exercise an in-memory transport, the JSON validator and scheduling state, including unavailable network, cancellation, redirects, capped responses, malformed or wrong-repository metadata, older/equal versions, and later valid releases. The remaining cases exercised the bundled detector, signed media receipts and Studio. Studio checks sampled the actual control alpha and compared preview and Gallery pixels in translucent and opaque modes.
+- **Browser handoff on API 33.** A separate instrumentation test seeded a future-version fixture and opened the real Settings drawer. The available indicator appeared. Activating the visible release action emitted exactly one browsable intent with the expected official release URL. Android instrumentation intercepted that intent before external navigation. Automatic checks remained off and the recorded check timestamp stayed unchanged.
+- **Package inspection.** APK Signature Scheme v3 and 16 KB ZIP alignment passed. Both the 1.0.0 and 1.1.0 APKs verified under certificate SHA-256 `4a7c39f4fae94e9cd92d2d766cd94b5d31e69c655f972ee3fb3b1486a0a41724`. Release lint reported 0 errors and 24 warnings.
+- **Privacy checks.** The merged manifest permits Internet, camera, optional audio and an app-private AndroidX receiver. Cleartext traffic is disabled. The application's networking code uses a single fixed HTTPS endpoint, a bodyless GET and a generic user agent. The fake connection test inspects request settings and app-supplied headers. Android's live per-UID byte counters measure traffic volume. The transport test checks the request contents before encryption.
+
+## Historical verification for 1.0.0
+
+The 1.0.0 findings below apply to its original signed APK, including its earlier permission set. All Android checks used emulators with synthetic camera scenes. Physical Samsung phones, foldable hinges and a Play Store distribution build have not been validated.
+
+### 1.0.0 devices
 
 | Environment | Results observed | Limits |
 | --- | --- | --- |
@@ -15,7 +44,7 @@ The final signed API 35 build produced 1280 × 960 encoded JPEGs with coaching b
 
 On the API 35 software-rendered emulator, an eight-second static live-view sample of the polished UI recorded a median app frame time of 38 ms and a 95th percentile of 61 ms; a second sample with the Original look recorded 32 ms and 73 ms respectively. These are Android UI rendering measurements, separate from camera or encoded video frame rates. This configuration missed 60 Hz frame deadlines. Physical frame pacing remains an acceptance item.
 
-## Automated checks
+### 1.0.0 automated checks
 
 - **44 JVM tests on the release variant.** Twenty-nine cover target acquisition, dwell and hysteresis, current-view preference, cuts, no subject, competing subjects, near-edge subjects, moving subjects, tap override, direction, lines, localized clipping, sensitivity and scene/grade stability. Five cover preview sampling, rotations, mirrored coordinates, chroma strides and thermal/cadence limits. Two cover short-term tracking and four each cover color transforms and cryptographic receipts.
 - **Six Android instrumentation tests on API 35.** These exercised the actual bundled CPU model on a blank scene and a real cat fixture, Studio comparison/recreation, multi-tool rendering and saved pixels, gallery export recovery, original-byte retention, local Keystore receipt signatures, media-provider URI aliases, derivative identity and altered content. An earlier five-test suite passed on API 29 before the additional editor controls were added. The polished build passed all seven instrumentation tests on API 33, including the new Studio window-geometry, 48 dp target, reduced-motion and contrast checks.
@@ -25,7 +54,7 @@ On the API 35 software-rendered emulator, an eight-second static live-view sampl
 
 The optional positive detector test reads `animal-fixture.jpg` from the target app's external files directory. For the reported run, a local copy of [Google Coral's pinned test photograph](https://github.com/google-coral/test_data/blob/104342d2d3480b3e66203073dac24f4e2dbb4c41/cat_720p.jpg) was supplied to the emulator. The photograph is excluded from the app and source tree.
 
-## On-phone acceptance checklist
+## Camera and Studio on-phone acceptance checklist
 
 1. Verify the APK checksum. Install and open Stillpoint. Deny camera once, open Studio, then return and allow the camera.
 2. Try a featureless wall, a person or object near an edge, two subjects, a long straight edge and a centered subject. Tap your intended detail. Pan gently and check that the cue and reticle settle. Turn coaching and the grid off and on.

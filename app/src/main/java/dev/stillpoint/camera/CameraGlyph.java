@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 
 /** Small camera-control symbols drawn at a common 24-unit scale. */
 final class CameraGlyph extends Drawable {
-    enum Shape { MARK, GUIDES, STUDIO, FLIP, SOUND, MUTE, LOOK, SETTINGS }
+    enum Shape { MARK, GUIDES, STUDIO, FLIP, SOUND, MUTE, LOOK, SETTINGS, UPDATE_SETTINGS }
     private final Shape shape;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     CameraGlyph(Shape shape, int size, int color) {
@@ -55,9 +55,15 @@ final class CameraGlyph extends Drawable {
                     c.drawArc(8,3,22,21,-54,108,false,p);
                 } else { path(c,16,9,22,15); path(c,22,9,16,15); }
                 break;
+            case UPDATE_SETTINGS:
             case SETTINGS:
                 c.drawLine(3,7,11,7,p); c.drawLine(15,7,21,7,p); c.drawCircle(13,7,2,p);
                 c.drawLine(3,16,7,16,p); c.drawLine(11,16,21,16,p); c.drawCircle(9,16,2,p);
+                if(shape==Shape.UPDATE_SETTINGS){
+                    int previous=p.getColor();
+                    p.setStyle(Paint.Style.FILL); p.setColor(FramingOverlay.ACCENT); c.drawCircle(21,2,2.3f,p);
+                    p.setColor(previous); p.setStyle(Paint.Style.STROKE);
+                }
                 break;
             case LOOK:
                 c.drawCircle(9,11,5,p);

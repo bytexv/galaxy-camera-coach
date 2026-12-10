@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
@@ -30,7 +31,8 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
     private static final int BASE = 0xff101111, PANEL = 0xff191a19, TEXT = 0xfff4f1e9;
     private static final int AMBER = 0xffffc264;
     private int muted, rule;
-    private boolean highContrast, reducedMotion;
+    private boolean highContrast, reducedMotion, solidChrome;
+    private GlassMaterial.Palette palette;
     private Future<?> pendingDecode;
     private EditRecipe cachedEdit;
     private boolean renderQueued;
@@ -78,8 +80,10 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
             frame = state.getInt("frame");
         }
         Uri initial = state != null ? state.getParcelable("source") : getIntent().getData();
-        highContrast = MainActivity.highContrast(this);
+        palette = GlassMaterial.resolve(this);
+        highContrast = palette.contrast;
         reducedMotion = MainActivity.reduceMotion(this);
+        solidChrome = palette.solid;
         muted = highContrast ? TEXT : 0xffb6b7b1;
         rule = highContrast ? 0xff90928b : 0xff41433f;
         buildUi();
@@ -94,7 +98,9 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
 
     @Override protected void onResume() {
         super.onResume();
-        if (highContrast != MainActivity.highContrast(this) || reducedMotion != MainActivity.reduceMotion(this)) recreate();
+        GlassMaterial.Palette current = GlassMaterial.resolve(this);
+        if (highContrast != current.contrast || solidChrome != current.solid
+                || reducedMotion != MainActivity.reduceMotion(this)) recreate();
     }
 
     @Override protected void onStop() {
@@ -140,9 +146,10 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
 
         LinearLayout header = row();
         header.setPadding(dp(4), 0, dp(12), 0);
+        header.setBackground(palette.surface(GlassMaterial.Surface.PANEL, 0));
         Button back = action("‹", false, v -> finish());
         back.setTextSize(29);
-        back.setBackground(surface(BASE, 0, 16));
+        back.setBackground(surface(Color.TRANSPARENT, 0, 16));
         back.setContentDescription("Back to camera");
         header.addView(back, new LinearLayout.LayoutParams(dp(48), dp(48)));
         TextView title = label("Studio", 20, TEXT);
@@ -152,7 +159,7 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
         open = action("Open", false, v -> choose());
         open.setContentDescription("Open photo");
         open.setTextColor(highContrast ? TEXT : muted);
-        open.setBackground(surface(BASE, 0, 14));
+        open.setBackground(surface(Color.TRANSPARENT, 0, 14));
         header.addView(open);
         page.addView(header, new LinearLayout.LayoutParams(-1, -2));
 
@@ -174,7 +181,7 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
         });
         compare.setContentDescription("Compare original");
         compare.setTextSize(13);
-        compare.setBackground(selectedSurface(0xe51c1d1c, 0xff393630, 20));
+        compare.setBackground(glassChoice(GlassMaterial.Surface.FLOATING, 21));
         FrameLayout.LayoutParams comparePos = new FrameLayout.LayoutParams(-2, dp(48), Gravity.BOTTOM | Gravity.END);
         comparePos.setMargins(dp(8), dp(4), dp(12), dp(8));
         canvas.addView(compare, comparePos);
@@ -197,11 +204,14 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
 
         int width = getResources().getConfiguration().screenWidthDp;
         int height = getResources().getConfiguration().screenHeightDp;
-        tools = column(PANEL);
-        tools.setPadding(dp(12), 0, dp(12), dp(2));
-        body.addView(tools, landscape ?
+        tools = column(Color.TRANSPARENT);
+        tools.setPadding(dp(10), 0, dp(10), dp(2));
+        tools.setBackground(palette.surface(GlassMaterial.Surface.PANEL, 20));
+        LinearLayout.LayoutParams tray = landscape ?
                 new LinearLayout.LayoutParams(dp(Math.min(340, Math.max(236, width * 36 / 100))), -1) :
-                new LinearLayout.LayoutParams(-1, -2));
+                new LinearLayout.LayoutParams(-1, -2);
+        tray.setMargins(dp(5), dp(2), dp(5), dp(2));
+        body.addView(tools, tray);
         // The tools size to their contents. On small windows only the controls scroll;
         // the tabs, photo comparison and save action remain reachable.
         final int controlLimit = dp(Math.max(58, Math.min(155, height * (landscape ? 35 : 22) / 100)));
@@ -210,7 +220,7 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
                 super.onMeasure(w, MeasureSpec.makeMeasureSpec(controlLimit, MeasureSpec.AT_MOST));
             }
         };
-        controls = column(PANEL);
+        controls = column(Color.TRANSPARENT);
         if (reducedMotion) controlsScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
         controlsScroll.addView(controls);
         LinearLayout selector = row();
@@ -221,7 +231,7 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
                 refresh();
             });
             tabs[i].setTextSize(14);
-            tabs[i].setBackground(surface(PANEL, 0, 12));
+            tabs[i].setBackground(surface(Color.TRANSPARENT, 0, 12));
             tabs[i].setPadding(0, 0, 0, 0);
             FrameLayout tab = new FrameLayout(this);
             tab.addView(tabs[i], new FrameLayout.LayoutParams(-1, -1));
@@ -235,7 +245,7 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
             float fontScale = getResources().getConfiguration().fontScale;
             int tabHeight = Math.max(48, Math.round(36 * fontScale));
             selector.addView(tab, new LinearLayout.LayoutParams(0, dp(tabHeight), 1));
-            sections[i] = column(PANEL);
+            sections[i] = column(Color.TRANSPARENT);
         }
         tools.addView(selector);
         tools.addView(controlsScroll);
@@ -248,9 +258,9 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
         looksScroll.addView(strip);
         for (int n = 0; n < Looks.NAMES.length; n++) {
             final int index = n;
-            LinearLayout tile = column(PANEL);
+            LinearLayout tile = column(Color.TRANSPARENT);
             tile.setPadding(dp(3), dp(2), dp(3), dp(1));
-            tile.setBackground(selectedSurface(PANEL, 0xff2c2923, 7));
+            tile.setBackground(glassChoice(null, 7));
             tile.setMinimumHeight(dp(48));
             tile.setGravity(Gravity.CENTER);
             tile.setContentDescription(Looks.NAMES[n] + " look");
@@ -316,7 +326,7 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
                 comparing = false;
                 refresh();
             });
-            frames[i].setBackground(selectedSurface(PANEL, 0xff36312a, 14));
+            frames[i].setBackground(glassChoice(GlassMaterial.Surface.GROUP, 14));
             LinearLayout.LayoutParams frameSize = new LinearLayout.LayoutParams(0, -2, 1);
             if (i > 0) frameSize.leftMargin = dp(4);
             matteChoices.addView(frames[i], frameSize);
@@ -432,6 +442,9 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
                 float factor = Math.min(1f, 180f / Math.max(bitmap.getWidth(), bitmap.getHeight()));
                 Bitmap small = Bitmap.createScaledBitmap(bitmap, Math.max(1, Math.round(bitmap.getWidth() * factor)),
                         Math.max(1, Math.round(bitmap.getHeight() * factor)), true);
+                // Let the glass dock pick up the current photo's lower-edge colors. Sample the
+                // already-downsized thumbnail once, never the full image or a slider frame.
+                int[] tints = solidChrome ? null : new int[]{edgeTint(small, false), edgeTint(small, true)};
                 runOnUiThread(() -> {
                     if (ticket != generation) {
                         if (small != bitmap) small.recycle();
@@ -440,6 +453,12 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
                     }
                     picture = new StudioPicture(bitmap);
                     photo.setImageDrawable(picture);
+                    if (tints != null) {
+                        GradientDrawable underlay = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, tints);
+                        underlay.setCornerRadius(dp(20));
+                        tools.setBackground(new LayerDrawable(new Drawable[]{underlay,
+                                palette.surface(GlassMaterial.Surface.PANEL, 20)}));
+                    }
                     for (ImageView thumbnail : thumbnails) thumbnail.setImageBitmap(small);
                     inputSize = decoded.inputSize;
                     exportSize = decoded.exportSize;
@@ -457,6 +476,22 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
                 });
             }
         });
+    }
+
+    private static int edgeTint(Bitmap thumbnail, boolean right) {
+        int red = 0, green = 0, blue = 0;
+        int half = right ? 8 : 0;
+        for (int i = 0; i < 4; i++) {
+            int x = (half + 2 * i + 1) * thumbnail.getWidth() / 16;
+            int y = (6 + i % 2) * thumbnail.getHeight() / 8;
+            int color = thumbnail.getPixel(x, y);
+            red += Color.red(color);
+            green += Color.green(color);
+            blue += Color.blue(color);
+        }
+        // Keep saturated subjects from overpowering the graphite material.
+        int neutral = (red + 2 * green + blue) / 16;
+        return Color.rgb((red / 4 + neutral) / 2, (green / 4 + neutral) / 2, (blue / 4 + neutral) / 2);
     }
 
     @Override public void changed(PhotoExports.State state) {
@@ -597,11 +632,18 @@ public final class EditorActivity extends Activity implements PhotoExports.Liste
         return button;
     }
 
-    private Drawable selectedSurface(int background, int selected, int radius) {
+    private Drawable glassChoice(GlassMaterial.Surface rest, int radius) {
         StateListDrawable states = new StateListDrawable();
-        states.addState(new int[]{android.R.attr.state_selected}, surface(selected, AMBER, radius));
-        states.addState(new int[]{}, surface(background, highContrast ? rule : 0, radius));
-        return states;
+        Drawable selected = palette.surface(GlassMaterial.Surface.SELECTED, radius);
+        Drawable normal = rest == null ? shape(Color.TRANSPARENT, highContrast ? rule : 0, radius)
+                : palette.surface(rest, radius);
+        // Keep a visible focus ring even over a bright part of the photograph.
+        states.addState(new int[]{android.R.attr.state_focused}, new LayerDrawable(new Drawable[]{
+                palette.surface(GlassMaterial.Surface.FLOATING, radius),
+                shape(Color.TRANSPARENT, AMBER, radius)}));
+        states.addState(new int[]{android.R.attr.state_selected}, selected);
+        states.addState(new int[]{}, normal);
+        return reducedMotion ? states : new RippleDrawable(ColorStateList.valueOf(0x307f807a), states, null);
     }
 
     private Drawable surface(int background, int border, int radius) {

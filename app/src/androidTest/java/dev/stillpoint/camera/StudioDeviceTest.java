@@ -253,6 +253,59 @@ public class StudioDeviceTest {
         }
     }
 
+    @Test public void glassAndSolidChromePreservePreviewAndGalleryPixels() throws Exception {
+        android.content.SharedPreferences prefs = context.getSharedPreferences("viewfinder", Context.MODE_PRIVATE);
+        String oldTransparency = prefs.getString("reduceTransparency", null);
+        String oldContrast = prefs.getString("highContrast", null);
+        try {
+            prefs.edit().putString("reduceTransparency", "Off").putString("highContrast", "Off").commit();
+            Intent intent = new Intent(context, EditorActivity.class).setData(source)
+                    .putExtra(EditorActivity.EXTRA_LOOK, "Warm film").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity = (EditorActivity) inst.startActivitySync(intent);
+            String description = "Warm film preview at 75 percent";
+            waitFor(() -> find(description) != null && find("Compare original").isShown());
+            int glassPreview = displayedPatch(description);
+            int floatingAlpha = chromeAlpha("Compare original");
+            if (GlassMaterial.reduceTransparency(context)) {
+                assertEquals("Capability fallback provides a solid surface", 255, floatingAlpha);
+            } else {
+                assertTrue("Floating control transmits some scene light", floatingAlpha < 255 && floatingAlpha >= 120);
+            }
+
+            prefs.edit().putString("reduceTransparency", "On").commit();
+            EditorActivity previous = activity;
+            inst.runOnMainSync(previous::recreate);
+            waitFor(() -> {
+                for (Activity active : ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)) {
+                    if (active instanceof EditorActivity && active != previous) activity = (EditorActivity) active;
+                }
+                return activity != previous && find(description) != null && find("Compare original").isShown();
+            });
+            assertEquals("Reduce transparency makes the floating control opaque", 255, chromeAlpha("Compare original"));
+            assertEquals("Chrome preferences leave the photo untouched", glassPreview, displayedPatch(description));
+            output = awaitSave(() -> assertTrue(find("Save a copy").performClick()));
+            PhotoPixels.Decoded saved = PhotoPixels.read(context, output, false);
+            assertNear(glassPreview, saved.bitmap.getPixel(22, 20), 4);
+            saved.bitmap.recycle();
+        } finally {
+            prefs.edit().putString("reduceTransparency", oldTransparency).putString("highContrast", oldContrast).commit();
+        }
+    }
+
+    private int chromeAlpha(String description) {
+        int[] alpha = new int[1];
+        inst.runOnMainSync(() -> {
+            View button = find(description);
+            Bitmap sample = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(sample);
+            canvas.translate(-button.getWidth()/2f, -button.getHeight()/2f);
+            button.getBackground().draw(canvas);
+            alpha[0] = Color.alpha(sample.getPixel(0, 0));
+            sample.recycle();
+        });
+        return alpha[0];
+    }
+
     @Test public void recoveryCompletesPartialGalleryRowAndIsIdempotentAfterPublish() throws Exception {
         String name = "StudioRecovery_" + id + ".jpg";
         String path = "Pictures/Stillpoint/Edits/";
