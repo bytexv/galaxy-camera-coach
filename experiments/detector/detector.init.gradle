@@ -1,0 +1,11 @@
+// Build a local-only application and instrumentation pair with isolated output.
+gradle.beforeProject { project ->
+    if (project.name == 'app') {
+        project.plugins.withId('com.android.application') {
+            project.layout.buildDirectory.set(project.file(System.getProperty('detector.output')))
+            project.android.buildTypes.debug.applicationIdSuffix = '.detectorreplay'
+            project.android.sourceSets.debug.manifest.srcFile(project.rootProject.file('experiments/detector/offline-manifest.xml'))
+            project.android.sourceSets.androidTest.java.srcDir(project.rootProject.file('experiments/detector/src'))
+        }
+    }
+}

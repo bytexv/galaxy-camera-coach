@@ -1,0 +1,9 @@
+{
+  "labels": "human editorial crop vs generated alternative; no pair votes",
+  "scenes": 28,
+  "groups": 17,
+  "pairs": 118,
+  "model_editorial_agreement": 0.6271186440677966,
+  "scene_macro": 0.6238095238095237,
+  "above_margin": 3
+}

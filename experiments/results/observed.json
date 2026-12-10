@@ -1,0 +1,180 @@
+{
+  "protocol": "FCDB vote-fraction conditional logistic / visible luminance / group hash split",
+  "names": [
+    "mean",
+    "contrast",
+    "dark",
+    "bright",
+    "detail",
+    "horizontal_share",
+    "edge_activity",
+    "center_activity",
+    "upper_activity",
+    "lower_activity",
+    "spread_x",
+    "spread_y",
+    "offset_x",
+    "offset_y",
+    "thirds_x",
+    "thirds_y",
+    "luma_symmetry",
+    "detail_imbalance",
+    "highlights_on_border",
+    "darks_on_border"
+  ],
+  "weights": [
+    -0.9228503300070138,
+    1.9882902731153551,
+    -0.259405879299614,
+    -0.5594189154994321,
+    6.938802391957256,
+    -4.255299993058208,
+    -1.0911039947325933,
+    1.3741826970956283,
+    -0.5709504471969948,
+    -0.12211012347448627,
+    -5.383321214588803,
+    -0.7392546118875107,
+    -0.9490558651308065,
+    0.1621568947955683,
+    0.949055865130803,
+    -0.16555563690393132,
+    -0.8501630323263101,
+    -0.262483417682686,
+    2.2629894895200846,
+    2.211306011214976
+  ],
+  "ridge": 0.15,
+  "partitions": {
+    "train": {
+      "pairs": 280,
+      "decisive": 280,
+      "scenes": 28,
+      "groups": 28,
+      "majority_accuracy": 0.5928571428571429,
+      "scene_macro_accuracy": 0.5928571428571429,
+      "agreement_with_individual_votes": 0.5671428571428572,
+      "model_ties": 0
+    },
+    "validation": {
+      "pairs": 40,
+      "decisive": 40,
+      "scenes": 4,
+      "groups": 4,
+      "majority_accuracy": 0.675,
+      "scene_macro_accuracy": 0.675,
+      "agreement_with_individual_votes": 0.6,
+      "model_ties": 0
+    },
+    "test": {
+      "pairs": 20,
+      "decisive": 20,
+      "scenes": 2,
+      "groups": 2,
+      "majority_accuracy": 0.55,
+      "scene_macro_accuracy": 0.55,
+      "agreement_with_individual_votes": 0.5400000000000001,
+      "model_ties": 0
+    }
+  },
+  "test_group_bootstrap_95pct": [
+    0.3,
+    0.8
+  ],
+  "test_slices": {
+    "mid_luma": {
+      "pairs": 20,
+      "decisive": 20,
+      "scenes": 2,
+      "groups": 2,
+      "majority_accuracy": 0.55,
+      "scene_macro_accuracy": 0.55,
+      "agreement_with_individual_votes": 0.5400000000000001,
+      "model_ties": 0
+    },
+    "same_size": {
+      "pairs": 2,
+      "decisive": 2,
+      "scenes": 2,
+      "groups": 2,
+      "majority_accuracy": 0.5,
+      "scene_macro_accuracy": 0.5,
+      "agreement_with_individual_votes": 0.7,
+      "model_ties": 0
+    },
+    "size_change": {
+      "pairs": 18,
+      "decisive": 18,
+      "scenes": 2,
+      "groups": 2,
+      "majority_accuracy": 0.5555555555555556,
+      "scene_macro_accuracy": 0.5555555555555556,
+      "agreement_with_individual_votes": 0.5222222222222223,
+      "model_ties": 0
+    },
+    "strong_majority": {
+      "pairs": 9,
+      "decisive": 9,
+      "scenes": 2,
+      "groups": 2,
+      "majority_accuracy": 0.5555555555555556,
+      "scene_macro_accuracy": 0.6,
+      "agreement_with_individual_votes": 0.5333333333333333,
+      "model_ties": 0
+    },
+    "unanimous": {
+      "pairs": 5,
+      "decisive": 5,
+      "scenes": 2,
+      "groups": 2,
+      "majority_accuracy": 0.6,
+      "scene_macro_accuracy": 0.375,
+      "agreement_with_individual_votes": 0.6,
+      "model_ties": 0
+    },
+    "weak_majority": {
+      "pairs": 6,
+      "decisive": 6,
+      "scenes": 2,
+      "groups": 2,
+      "majority_accuracy": 0.5,
+      "scene_macro_accuracy": 0.5,
+      "agreement_with_individual_votes": 0.5,
+      "model_ties": 0
+    }
+  },
+  "editorial_external": [
+    {
+      "scene_id": "eero",
+      "truth": -1,
+      "prediction": -1,
+      "logit": -0.046150206525448045,
+      "a_votes": 0,
+      "b_votes": 2
+    },
+    {
+      "scene_id": "falcon",
+      "truth": 1,
+      "prediction": 1,
+      "logit": 0.16896611663033292,
+      "a_votes": 2,
+      "b_votes": 0
+    },
+    {
+      "scene_id": "ronet",
+      "truth": 0,
+      "prediction": 1,
+      "logit": 0.06537252323599918,
+      "a_votes": 1,
+      "b_votes": 1
+    },
+    {
+      "scene_id": "wtc",
+      "truth": 1,
+      "prediction": 1,
+      "logit": 0.15513120514277864,
+      "a_votes": 2,
+      "b_votes": 1
+    }
+  ]
+}

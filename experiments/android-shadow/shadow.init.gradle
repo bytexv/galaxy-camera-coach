@@ -1,0 +1,10 @@
+// Applied only to the explicit experimental Gradle invocation.
+gradle.beforeProject { project ->
+    if (project.name == 'app') {
+        project.plugins.withId('com.android.application') {
+            project.android.buildTypes.debug.applicationIdSuffix = '.experiment'
+            project.android.sourceSets.androidTest.java.srcDir(project.rootProject.file('experiments/android-shadow/src'))
+            project.android.sourceSets.androidTest.java.srcDir(System.getProperty('shadow.generated'))
+        }
+    }
+}

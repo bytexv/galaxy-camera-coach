@@ -1,0 +1,261 @@
+{
+  "format_version": 1,
+  "purpose": "Four independent, qualitative comparisons of a wider frame (A) and a crop (B). Reserve these families for evaluation.",
+  "coordinates": "Rects are [x, y, width, height] in pixels of the verified A file, with origin at top left. B is extracted from A so both frames share identical source photometry.",
+  "votes": "Count each reviewer once per compared pair. A and B count directly stated preferences; either counts explicit acceptance of either frame. An even split among A and B reviewers is retained as a split.",
+  "pairs": [
+    {
+      "scene_id": "eero",
+      "a": {
+        "cache_name": "eero-full.jpg",
+        "title": "File:Eero-Saarinen.jpg",
+        "commons_page_id": 54758612,
+        "file_page": "https://commons.wikimedia.org/wiki/File:Eero-Saarinen.jpg",
+        "rights_page_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1224543450",
+        "file_revision_utc": "2023-01-22T13:25:10Z",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/0/06/Eero-Saarinen.jpg",
+        "sha1": "5cfec3bf4db0d9b6039529c35698f7c58160b0a6",
+        "sha256": "417d54e2c789efddad68b9da0a059d9a28d9e5fda5934a982337a21e44731413",
+        "dimensions": [
+          3504,
+          5216
+        ],
+        "rights": "Public domain",
+        "rights_url": "https://www.loc.gov/rr/print/res/598_kora.html"
+      },
+      "b": {
+        "cache_name": "eero-crop.jpg",
+        "title": "File:Eero-Saarinen (cropped).jpg",
+        "commons_page_id": 128005517,
+        "file_page": "https://commons.wikimedia.org/wiki/File:Eero-Saarinen_%28cropped%29.jpg",
+        "rights_page_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1106345606",
+        "file_revision_utc": "2023-01-22T17:44:51Z",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/6/62/Eero-Saarinen_%28cropped%29.jpg",
+        "sha1": "363a1a131357ae1d8aa04b984fbeb35b7abf8180",
+        "sha256": "19f3ff1247bc8bcce28e10942ceed88880ebb9231b3310f73e7f1fe9a00bb4bd",
+        "dimensions": [
+          3076,
+          4402
+        ],
+        "rights": "Public domain",
+        "rights_url": "https://www.loc.gov/rr/print/res/598_kora.html"
+      },
+      "rect_a": [
+        0,
+        0,
+        3504,
+        5216
+      ],
+      "rect_b": [
+        0,
+        0,
+        3076,
+        4402
+      ],
+      "discussion_revision": "https://en.wikipedia.org/wiki/Special:PermanentLink/1136150250",
+      "credit": "Balthazar Korab; restorations Yann and Bammesk; crop Bammesk",
+      "rights_sources": [
+        "https://www.loc.gov/rr/print/res/598_kora.html",
+        "https://www.loc.gov/item/2018672849/"
+      ],
+      "votes": {
+        "a": 0,
+        "b": 2,
+        "either": 1
+      },
+      "preference": "b",
+      "counting_notes": "Yann and Chris Woodrich explicitly preferred crop; MER-C supported either. Named proposal/one-version support and archival-preservation objection excluded. English Wikipedia nomination, Commons-hosted images.",
+      "registration_samples": 11227,
+      "registration_luma_mae_255": 0.03643
+    },
+    {
+      "scene_id": "falcon",
+      "a": {
+        "cache_name": "falcon-full.jpg",
+        "title": "File:Falcon 9 first stage at LZ-1(two).jpg",
+        "commons_page_id": 46116617,
+        "file_page": "https://commons.wikimedia.org/wiki/File:Falcon_9_first_stage_at_LZ-1%28two%29.jpg",
+        "rights_page_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1302262793",
+        "file_revision_utc": "2016-01-04T21:53:41Z",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/archive/4/41/20160422115040%21Falcon_9_first_stage_at_LZ-1%28two%29.jpg",
+        "sha1": "cedab07bfb026fd4a2efcf6047a709596be8cf76",
+        "sha256": "7d28e5764dfc11657bc6da9fd98d4cddf6615c5246e6c93a22ca9e25afd2694a",
+        "dimensions": [
+          3500,
+          2333
+        ],
+        "rights": "CC0",
+        "rights_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "b": {
+        "cache_name": "falcon-crop.jpg",
+        "title": "File:Falcon 9 first stage at LZ-1(two).jpg",
+        "commons_page_id": 46116617,
+        "file_page": "https://commons.wikimedia.org/wiki/File:Falcon_9_first_stage_at_LZ-1%28two%29.jpg",
+        "rights_page_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1302262793",
+        "file_revision_utc": "2016-04-22T11:50:42Z",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/archive/4/41/20160423075901%21Falcon_9_first_stage_at_LZ-1%28two%29.jpg",
+        "sha1": "04417ff8e6009b401c375814d01952a37a2e7a89",
+        "sha256": "57ea45338d34a81f34ab0b9445e97d93a93e1fd435aea3a75edc4285c6bbe281",
+        "dimensions": [
+          3104,
+          2232
+        ],
+        "rights": "CC0",
+        "rights_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "rect_a": [
+        0,
+        0,
+        3500,
+        2333
+      ],
+      "rect_b": [
+        0,
+        32,
+        3104,
+        2232
+      ],
+      "discussion_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1199410216",
+      "credit": "SpaceX Photos; crop Msaynevirta",
+      "rights_sources": [
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "votes": {
+        "a": 2,
+        "b": 0,
+        "either": 1
+      },
+      "preference": "a",
+      "counting_notes": "Count only discussion between V2 upload on April 22 and V3 (a horizon edit) on April 23, 2016. ArionEstar and Ikan Kekek preferred original; Msaynevirta was fine with either. Pre-V2 suggestion to try thirds and post-V3 ratings excluded.",
+      "registration_samples": 11227,
+      "registration_luma_mae_255": 0.0
+    },
+    {
+      "scene_id": "ronet",
+      "a": {
+        "cache_name": "ronet-full.jpg",
+        "title": "File:Ground floor of an abandoned building in the Ronet classification yard (DSCF5512).jpg",
+        "commons_page_id": 77372650,
+        "file_page": "https://commons.wikimedia.org/wiki/File:Ground_floor_of_an_abandoned_building_in_the_Ronet_classification_yard_%28DSCF5512%29.jpg",
+        "rights_page_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1285887466",
+        "file_revision_utc": "2019-03-25T21:45:43Z",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/8/85/Ground_floor_of_an_abandoned_building_in_the_Ronet_classification_yard_%28DSCF5512%29.jpg",
+        "sha1": "b61e0a0b4b0b45a55f10d1841a90d290e122eda4",
+        "sha256": "f7ad382fa90b2d9f5db1736a880c0c5f7efc80f47a58668290354962d62e34e2",
+        "dimensions": [
+          4877,
+          3253
+        ],
+        "rights": "CC BY 4.0",
+        "rights_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "b": {
+        "cache_name": "ronet-crop.jpg",
+        "title": "File:Ground floor of an abandoned building in the Ronet classification yard (DSCF5512 cropped).jpg",
+        "commons_page_id": 77617450,
+        "file_page": "https://commons.wikimedia.org/wiki/File:Ground_floor_of_an_abandoned_building_in_the_Ronet_classification_yard_%28DSCF5512_cropped%29.jpg",
+        "rights_page_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1180712912",
+        "file_revision_utc": "2019-03-28T10:19:08Z",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/7/70/Ground_floor_of_an_abandoned_building_in_the_Ronet_classification_yard_%28DSCF5512_cropped%29.jpg",
+        "sha1": "7dba2ac73a1e02fadc409080bf8526eaafa5413c",
+        "sha256": "7be6a855990f602d77eb8c47ab74ff4c7a9766d299b9f3e99f44910a278d57b9",
+        "dimensions": [
+          3820,
+          2761
+        ],
+        "rights": "CC BY 4.0",
+        "rights_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "rect_a": [
+        0,
+        0,
+        4877,
+        3253
+      ],
+      "rect_b": [
+        504,
+        264,
+        3820,
+        2761
+      ],
+      "discussion_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1259658804",
+      "credit": "Benoit Brummer (Trougnouf), image and crop",
+      "rights_sources": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "votes": {
+        "a": 1,
+        "b": 1,
+        "either": 0
+      },
+      "preference": "split",
+      "counting_notes": "Lucasbosch explicitly judged the cropped corridor less appealing; Ikan Kekek judged it better than the original. Counted once each. Daniel Case proposed a crop before seeing it, excluded.",
+      "registration_samples": 11227,
+      "registration_luma_mae_255": 0.0
+    },
+    {
+      "scene_id": "wtc",
+      "a": {
+        "cache_name": "wtc-full.jpg",
+        "title": "File:Wtc-photo.jpg",
+        "commons_page_id": 1437282,
+        "file_page": "https://commons.wikimedia.org/wiki/File:Wtc-photo.jpg",
+        "rights_page_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1084087334",
+        "file_revision_utc": "2006-12-06T18:22:45Z",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Wtc-photo.jpg",
+        "sha1": "a7f26f94871fe7f70c4d53394d1623877fcccb33",
+        "sha256": "ecb9c4def549ff3bf08c7e5f22e620935b374343e9320b8d87388e6db2f75a01",
+        "dimensions": [
+          9372,
+          9372
+        ],
+        "rights": "Public domain",
+        "rights_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA"
+      },
+      "b": {
+        "cache_name": "wtc-crop.jpg",
+        "title": "File:Aerial photo of WTC groundzero.jpg",
+        "commons_page_id": 5878718,
+        "file_page": "https://commons.wikimedia.org/wiki/File:Aerial_photo_of_WTC_groundzero.jpg",
+        "rights_page_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1276142055",
+        "file_revision_utc": "2009-02-06T12:08:07Z",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/d/db/Aerial_photo_of_WTC_groundzero.jpg",
+        "sha1": "ad87faac42213284fce6e3c22bf0011f50c6ea08",
+        "sha256": "53f3e3471361ec1f2e7ba0891bf72ee363cf232485d36dd3205cea37f3593ca4",
+        "dimensions": [
+          8098,
+          7811
+        ],
+        "rights": "Public domain",
+        "rights_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA"
+      },
+      "rect_a": [
+        0,
+        0,
+        9372,
+        9372
+      ],
+      "rect_b": [
+        754,
+        892,
+        8098,
+        7811
+      ],
+      "discussion_revision": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1199500629",
+      "credit": "National Oceanic and Atmospheric Administration",
+      "rights_sources": [
+        "https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA"
+      ],
+      "votes": {
+        "a": 2,
+        "b": 1,
+        "either": 0
+      },
+      "preference": "a",
+      "counting_notes": "Benh and Ikan Kekek explicitly preferred the wider NOAA original; INeverCry preferred the crop. Excluded a 'per above' vote as ambiguous, nomination and promotion status ignored.",
+      "registration_samples": 11227,
+      "registration_luma_mae_255": 3.28904
+    }
+  ]
+}

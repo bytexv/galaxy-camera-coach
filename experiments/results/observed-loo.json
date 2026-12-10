@@ -1,0 +1,144 @@
+{
+  "method": "leave-one-photographer-group-out, fixed ridge and features",
+  "overall": {
+    "pairs": 340,
+    "decisive": 340,
+    "scenes": 34,
+    "groups": 34,
+    "majority_accuracy": 0.5558823529411765,
+    "scene_macro_accuracy": 0.5558823529411765,
+    "agreement_with_individual_votes": 0.5452941176470588,
+    "model_ties": 0
+  },
+  "group_interval": [
+    0.49117647058823527,
+    0.6205882352941176
+  ],
+  "training_majority_slot_accuracy": 0.7058823529411765,
+  "slices": {
+    "dark": {
+      "pairs": 28,
+      "decisive": 28,
+      "scenes": 3,
+      "groups": 3,
+      "majority_accuracy": 0.5,
+      "scene_macro_accuracy": 0.4916666666666667,
+      "agreement_with_individual_votes": 0.49285714285714277,
+      "model_ties": 0
+    },
+    "equal_size": {
+      "pairs": 82,
+      "decisive": 82,
+      "scenes": 34,
+      "groups": 34,
+      "majority_accuracy": 0.5121951219512195,
+      "scene_macro_accuracy": 0.5514705882352942,
+      "agreement_with_individual_votes": 0.5000000000000001,
+      "model_ties": 0
+    },
+    "mid_luma": {
+      "pairs": 312,
+      "decisive": 312,
+      "scenes": 32,
+      "groups": 32,
+      "majority_accuracy": 0.5608974358974359,
+      "scene_macro_accuracy": 0.571875,
+      "agreement_with_individual_votes": 0.55,
+      "model_ties": 0
+    },
+    "size_change": {
+      "pairs": 258,
+      "decisive": 258,
+      "scenes": 34,
+      "groups": 34,
+      "majority_accuracy": 0.5697674418604651,
+      "scene_macro_accuracy": 0.565359477124183,
+      "agreement_with_individual_votes": 0.5596899224806201,
+      "model_ties": 0
+    },
+    "strong": {
+      "pairs": 122,
+      "decisive": 122,
+      "scenes": 33,
+      "groups": 33,
+      "majority_accuracy": 0.5081967213114754,
+      "scene_macro_accuracy": 0.4843434343434343,
+      "agreement_with_individual_votes": 0.5049180327868853,
+      "model_ties": 0
+    },
+    "unanimous": {
+      "pairs": 56,
+      "decisive": 56,
+      "scenes": 28,
+      "groups": 28,
+      "majority_accuracy": 0.75,
+      "scene_macro_accuracy": 0.7053571428571429,
+      "agreement_with_individual_votes": 0.75,
+      "model_ties": 0
+    },
+    "weak": {
+      "pairs": 162,
+      "decisive": 162,
+      "scenes": 34,
+      "groups": 34,
+      "majority_accuracy": 0.5246913580246914,
+      "scene_macro_accuracy": 0.5421218487394958,
+      "agreement_with_individual_votes": 0.5049382716049383,
+      "model_ties": 0
+    }
+  },
+  "per_group_nonidentifying_accuracy": [
+    0.1,
+    0.1,
+    0.3,
+    0.3,
+    0.3,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.9
+  ],
+  "matched_native": {
+    "all": {
+      "pairs": 82,
+      "baseline": 0.5182926829268293,
+      "observed_both_views": 0.5121951219512195,
+      "margin_and_baseline_gate": 0.5182926829268293,
+      "overrides": 0,
+      "baseline_abstentions": 79
+    },
+    "eligible": {
+      "pairs": 3,
+      "baseline": 1.0,
+      "observed_both_views": 0.3333333333333333,
+      "margin_and_baseline_gate": 1.0,
+      "overrides": 0,
+      "baseline_abstentions": 0
+    }
+  }
+}

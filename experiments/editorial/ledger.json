@@ -1,0 +1,1562 @@
+{
+  "version": 1,
+  "license_of_images": "CC0-1.0",
+  "label": "documented editorial selection versus unvoted translations",
+  "canonical_pair_sha256": "05fd2c344f2a21da9a61ca02cdedd691bedd50ec674ac39e1f41c87dccaced1c",
+  "counts": {
+    "scenes": 28,
+    "unvoted_comparisons": 118,
+    "split_groups": 17
+  },
+  "method": {
+    "crop_evidence": "Two-file CropTool link and edit summary; selected rectangle recovered from publicly licensed pixels, not inferred from the percentage removed.",
+    "rights_filter": "Source and derivative both declare CC0. Original additionally required an own-work self-dedication or confirmed external CC0 review. Reproduction rechecks metadata before downloading.",
+    "screening": "500 discovered JPEGs. 83 reviewed across outdoor categories. 45 passed registration and alternative generation. Final screening retained 28. Large banners, uncertain source rights and prominent livery were excluded.",
+    "geometry_check": "Original and derivative file revisions and hashes pinned. Unique downsampled match then integer-pixel refinement. Independently sampled quadrants of every retained scene exceeded .991 normalized correlation where textured and stayed below 6 mean grayscale levels of error.",
+    "split": "Connected original photographer, cropper and source-family candidates remain together. Possible account aliases grouped conservatively.",
+    "bias": "Outdoor travel and landscape-heavy, few contributors, editorial purpose often undocumented. Alternatives are unvoted. Results describe agreement with this proxy, not a human preference trial or a general aesthetic rating.",
+    "source_documentation": [
+      "https://commons.wikimedia.org/wiki/Commons:CropTool",
+      "https://www.mediawiki.org/wiki/API:Imageinfo",
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "commons-182505473-9ee38284",
+      "split_group": "commons-family-684b57894522d0b5",
+      "editorial_crop_px": [
+        506,
+        2701,
+        3010,
+        2213
+      ],
+      "source": {
+        "page_id": 182505473,
+        "description_revision": 1155002527,
+        "file_timestamp": "2026-01-27T00:03:58Z",
+        "bytes": 6177111,
+        "sha1": "9ee382848f9891c76dac389a1a51a699bb6ad19f",
+        "sha256": "584e82cbb4c1957be202f94de19160e6a44392ddbdbd57fec9c394151a55054a",
+        "width": 3523,
+        "height": 5284
+      },
+      "derivative": {
+        "page_id": 182574478,
+        "description_revision": 1156288901,
+        "file_timestamp": "2026-01-27T22:43:05Z",
+        "bytes": 3887144,
+        "sha1": "1638581f5a270926419241e4be5940b9f8f1d9ff",
+        "sha256": "b9e518d0f4e02ace60b3fd46fda8f4c78db5ab81a8e68eece34502eed1504e28",
+        "width": 3010,
+        "height": 2213
+      },
+      "unvoted_translations_px": [
+        [
+          145,
+          2701
+        ],
+        [
+          506,
+          2435
+        ],
+        [
+          506,
+          2967
+        ],
+        [
+          235,
+          2502
+        ],
+        [
+          235,
+          2900
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.98501,
+        "peak_margin": 0.17989,
+        "minimum_quadrant_ncc": 0.99978,
+        "max_quadrant_mae": 0.19556
+      }
+    },
+    {
+      "scene_id": "commons-64144727-4a6adca4",
+      "split_group": "commons-family-12c9c7b2cac3e805",
+      "editorial_crop_px": [
+        1566,
+        683,
+        1697,
+        1220
+      ],
+      "source": {
+        "page_id": 64144727,
+        "description_revision": 1236294717,
+        "file_timestamp": "2017-11-18T06:45:04Z",
+        "bytes": 3105711,
+        "sha1": "4a6adca4c602aa86a2201346bb69848791da846f",
+        "sha256": "00cdb5ea35b4e7d0d3db869f7ee309d1d5fc5aec9fd805e4f8ac0f03fcc661b2",
+        "width": 3264,
+        "height": 2448
+      },
+      "derivative": {
+        "page_id": 194341284,
+        "description_revision": 1297543825,
+        "file_timestamp": "2026-06-22T15:22:32Z",
+        "bytes": 953409,
+        "sha1": "7689a761affd36bad31e17f6d60af95690ee135e",
+        "sha256": "2e3640b3766579349536fb0727ef2f20bba6742e6bf0a985ef0380c870375ff5",
+        "width": 1697,
+        "height": 1220
+      },
+      "unvoted_translations_px": [
+        [
+          1362,
+          683
+        ],
+        [
+          1566,
+          537
+        ],
+        [
+          1566,
+          829
+        ],
+        [
+          1413,
+          573
+        ],
+        [
+          1413,
+          793
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.98975,
+        "peak_margin": 0.06452,
+        "minimum_quadrant_ncc": 0.99916,
+        "max_quadrant_mae": 1.035
+      }
+    },
+    {
+      "scene_id": "commons-52210809-88a7f536",
+      "split_group": "commons-family-9c0f5fd57fbad9ec",
+      "editorial_crop_px": [
+        551,
+        759,
+        3998,
+        2516
+      ],
+      "source": {
+        "page_id": 52210809,
+        "description_revision": 1083424465,
+        "file_timestamp": "2016-10-11T23:49:13Z",
+        "bytes": 5604084,
+        "sha1": "88a7f536dfcece21e6820560a0129bd355187984",
+        "sha256": "eddc6d3346b2a92a15d3175a6668d9f89894692cf5f4dc4e5645b3e91206278d",
+        "width": 5184,
+        "height": 3456
+      },
+      "derivative": {
+        "page_id": 52210817,
+        "description_revision": 1083424470,
+        "file_timestamp": "2016-10-11T23:50:51Z",
+        "bytes": 3788030,
+        "sha1": "f655fca3ddd0a097fe57dd42c06244e04f99fc2e",
+        "sha256": "45445a572d15a711c5548cbbc27c67e63d427eae4b443cb362ca3935c29bbbe7",
+        "width": 3998,
+        "height": 2516
+      },
+      "unvoted_translations_px": [
+        [
+          71,
+          759
+        ],
+        [
+          1031,
+          759
+        ],
+        [
+          551,
+          457
+        ],
+        [
+          551,
+          940
+        ],
+        [
+          191,
+          533
+        ],
+        [
+          911,
+          940
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99933,
+        "peak_margin": 0.02722,
+        "minimum_quadrant_ncc": 0.99985,
+        "max_quadrant_mae": 0.41167
+      }
+    },
+    {
+      "scene_id": "commons-62716826-b9b08807",
+      "split_group": "commons-family-f8c652a1475a4b66",
+      "editorial_crop_px": [
+        0,
+        528,
+        2939,
+        2592
+      ],
+      "source": {
+        "page_id": 62716826,
+        "description_revision": 1081166947,
+        "file_timestamp": "2017-09-24T15:38:32Z",
+        "bytes": 4007250,
+        "sha1": "b9b0880786e3bd3785ac1d7f05dcee687d52b0af",
+        "sha256": "15a4dee43cb8ace1e8a394734247df5e7062f6f4785c5f15377371b93e573ee1",
+        "width": 4160,
+        "height": 3120
+      },
+      "derivative": {
+        "page_id": 62716933,
+        "description_revision": 1081166950,
+        "file_timestamp": "2017-09-24T15:40:53Z",
+        "bytes": 2983564,
+        "sha1": "0fbb9c0e3231dad95585873cf3d89b4b6bed76e7",
+        "sha256": "1e89697b9e4531d41c271faf36359b21c43fa700d78b929fcc4cc590dcf9ab47",
+        "width": 2939,
+        "height": 2592
+      },
+      "unvoted_translations_px": [
+        [
+          353,
+          528
+        ],
+        [
+          0,
+          217
+        ],
+        [
+          265,
+          295
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 1.0,
+        "peak_margin": 0.02514,
+        "minimum_quadrant_ncc": 1.0,
+        "max_quadrant_mae": 0.0
+      }
+    },
+    {
+      "scene_id": "commons-81571279-bffc8ec4",
+      "split_group": "commons-family-9c0f5fd57fbad9ec",
+      "editorial_crop_px": [
+        677,
+        912,
+        3813,
+        2544
+      ],
+      "source": {
+        "page_id": 81571279,
+        "description_revision": 825123558,
+        "file_timestamp": "2019-08-24T04:42:51Z",
+        "bytes": 5957977,
+        "sha1": "bffc8ec419a1c46cb51ea14f7dc02547fee78b14",
+        "sha256": "c947ba508f126501fc48f67b4aa2307f834de111c5ae961f4fc2b2758d302f5f",
+        "width": 5184,
+        "height": 3456
+      },
+      "derivative": {
+        "page_id": 81571313,
+        "description_revision": 825123563,
+        "file_timestamp": "2019-08-24T04:44:18Z",
+        "bytes": 4002451,
+        "sha1": "a9aa0ed91179d312b218f4002a1f8342add4424a",
+        "sha256": "3e02406de204510407b4145ffdce6a9b159d0db7c3f664d38535a65443830df2",
+        "width": 3813,
+        "height": 2544
+      },
+      "unvoted_translations_px": [
+        [
+          219,
+          912
+        ],
+        [
+          1135,
+          912
+        ],
+        [
+          677,
+          607
+        ],
+        [
+          334,
+          683
+        ],
+        [
+          1020,
+          683
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99587,
+        "peak_margin": 0.06964,
+        "minimum_quadrant_ncc": 0.99904,
+        "max_quadrant_mae": 0.38833
+      }
+    },
+    {
+      "scene_id": "commons-63319452-aa1cf02b",
+      "split_group": "commons-family-9c0f5fd57fbad9ec",
+      "editorial_crop_px": [
+        562,
+        0,
+        1836,
+        2304
+      ],
+      "source": {
+        "page_id": 63319452,
+        "description_revision": 1090478122,
+        "file_timestamp": "2017-10-12T01:14:46Z",
+        "bytes": 3616384,
+        "sha1": "aa1cf02b713f20a2396071ca723dd87f263008b2",
+        "sha256": "428583554121b8a177c507c152f4154a743ded819b54b62c43e2ef529a95ed7b",
+        "width": 3456,
+        "height": 2304
+      },
+      "derivative": {
+        "page_id": 172338220,
+        "description_revision": 1090478128,
+        "file_timestamp": "2025-08-12T03:11:49Z",
+        "bytes": 2093126,
+        "sha1": "6be12a1363ef25bcd9534e197e90742a4760d1f0",
+        "sha256": "e24288fb82cdb51c397c53341a95d1c650e21cbd3050b9952bfce824b5c7692b",
+        "width": 1836,
+        "height": 2304
+      },
+      "unvoted_translations_px": [
+        [
+          342,
+          0
+        ],
+        [
+          782,
+          0
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99291,
+        "peak_margin": 0.06343,
+        "minimum_quadrant_ncc": 0.99983,
+        "max_quadrant_mae": 0.48167
+      }
+    },
+    {
+      "scene_id": "commons-144748868-2adb30f9",
+      "split_group": "commons-family-8085a90479dc3704",
+      "editorial_crop_px": [
+        675,
+        352,
+        1583,
+        1583
+      ],
+      "source": {
+        "page_id": 144748868,
+        "description_revision": 918263730,
+        "file_timestamp": "2024-01-29T23:52:54Z",
+        "bytes": 970414,
+        "sha1": "2adb30f9350cab70ef34e125296504ba7929281b",
+        "sha256": "2454ea0d74f8ddad68c091daa8a1acd0e4ec923c387523cc73b9103e8de66c4e",
+        "width": 3261,
+        "height": 2506
+      },
+      "derivative": {
+        "page_id": 144791406,
+        "description_revision": 918263737,
+        "file_timestamp": "2024-01-30T20:11:57Z",
+        "bytes": 306073,
+        "sha1": "07c047fc715435bb825f13dc72815f23e00c290c",
+        "sha256": "3f47b32d721f8036aaf7093fd6cbe76a27420256696a7da926e43451f88d8f94",
+        "width": 1583,
+        "height": 1583
+      },
+      "unvoted_translations_px": [
+        [
+          485,
+          352
+        ],
+        [
+          865,
+          352
+        ],
+        [
+          675,
+          162
+        ],
+        [
+          675,
+          542
+        ],
+        [
+          533,
+          210
+        ],
+        [
+          817,
+          494
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99539,
+        "peak_margin": 0.04056,
+        "minimum_quadrant_ncc": 0.99977,
+        "max_quadrant_mae": 0.69333
+      }
+    },
+    {
+      "scene_id": "commons-116741681-5da0ebee",
+      "split_group": "commons-family-9c0f5fd57fbad9ec",
+      "editorial_crop_px": [
+        2065,
+        953,
+        2264,
+        1510
+      ],
+      "source": {
+        "page_id": 116741681,
+        "description_revision": 647570393,
+        "file_timestamp": "2022-04-08T00:51:23Z",
+        "bytes": 5885128,
+        "sha1": "5da0ebeee5d028601aa677b337620132e5058366",
+        "sha256": "efb7e4d0296e6dd1af74c4a79634644f829cd7ab6afb263fa1a3d8c2ed37c004",
+        "width": 5184,
+        "height": 3456
+      },
+      "derivative": {
+        "page_id": 116741886,
+        "description_revision": 871628993,
+        "file_timestamp": "2022-04-08T01:02:32Z",
+        "bytes": 1240050,
+        "sha1": "284f3ebff52649595c19aefcae4affbcd30c3745",
+        "sha256": "3dbec39144fa35e8a8d42321752e3869c6483adea9fbfa94b96add06b5a28493",
+        "width": 2264,
+        "height": 1510
+      },
+      "unvoted_translations_px": [
+        [
+          1793,
+          953
+        ],
+        [
+          2337,
+          953
+        ],
+        [
+          2065,
+          772
+        ],
+        [
+          2065,
+          1134
+        ],
+        [
+          1861,
+          817
+        ],
+        [
+          2269,
+          1089
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99963,
+        "peak_margin": 0.02832,
+        "minimum_quadrant_ncc": 0.99895,
+        "max_quadrant_mae": 0.39389
+      }
+    },
+    {
+      "scene_id": "commons-156121556-8202847f",
+      "split_group": "commons-family-bc578f13c4b49502",
+      "editorial_crop_px": [
+        200,
+        1,
+        1017,
+        687
+      ],
+      "source": {
+        "page_id": 156121556,
+        "description_revision": 1252265079,
+        "file_timestamp": "2024-12-02T18:13:11Z",
+        "bytes": 192025,
+        "sha1": "8202847f6bc5317183d7fb15b14836ed5622b295",
+        "sha256": "5c8f9e96d62955b298e31437d3e1196c2555d300d15cd1e657843c0bc8d93c99",
+        "width": 1600,
+        "height": 698
+      },
+      "derivative": {
+        "page_id": 156121887,
+        "description_revision": 1252265085,
+        "file_timestamp": "2024-12-02T18:23:27Z",
+        "bytes": 128106,
+        "sha1": "9ac99f95a5f80a8afcbb9dde0280cf8a2e934566",
+        "sha256": "7a67feb66e18aaa11aff78e01a2a0b3215be1b9f5361d8c076a0b4082a05c6eb",
+        "width": 1017,
+        "height": 687
+      },
+      "unvoted_translations_px": [
+        [
+          78,
+          1
+        ],
+        [
+          322,
+          1
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99493,
+        "peak_margin": 0.02607,
+        "minimum_quadrant_ncc": 0.99475,
+        "max_quadrant_mae": 1.96833
+      }
+    },
+    {
+      "scene_id": "commons-52210878-91eb5f15",
+      "split_group": "commons-family-9c0f5fd57fbad9ec",
+      "editorial_crop_px": [
+        454,
+        804,
+        4730,
+        2652
+      ],
+      "source": {
+        "page_id": 52210878,
+        "description_revision": 1093403290,
+        "file_timestamp": "2016-10-12T00:03:06Z",
+        "bytes": 9856277,
+        "sha1": "91eb5f15ca935918d8946f10ef7ef28eaae61123",
+        "sha256": "53f1df653930b0429d7a57fb52ec1e4a716427098657ca7f2392803e2680ff3c",
+        "width": 5184,
+        "height": 3456
+      },
+      "derivative": {
+        "page_id": 52210898,
+        "description_revision": 1254460679,
+        "file_timestamp": "2016-10-12T00:04:52Z",
+        "bytes": 8345462,
+        "sha1": "d6eb66d5a201dd1f8d7301a3d55e44864835b10e",
+        "sha256": "aecac88257379de7658547c5d6f7dcfbb7cd30fa9db584654e89487a10804fef",
+        "width": 4730,
+        "height": 2652
+      },
+      "unvoted_translations_px": [
+        [
+          0,
+          804
+        ],
+        [
+          454,
+          486
+        ],
+        [
+          28,
+          565
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.96537,
+        "peak_margin": 0.09551,
+        "minimum_quadrant_ncc": 0.99978,
+        "max_quadrant_mae": 1.40278
+      }
+    },
+    {
+      "scene_id": "commons-115432087-e73c85ae",
+      "split_group": "commons-family-3517068355177b48",
+      "editorial_crop_px": [
+        343,
+        0,
+        1685,
+        900
+      ],
+      "source": {
+        "page_id": 115432087,
+        "description_revision": 1272848940,
+        "file_timestamp": "2022-02-21T12:28:24Z",
+        "bytes": 834192,
+        "sha1": "e73c85ae833a344e631bab2b151a63446f28f01f",
+        "sha256": "831e844729926e225fcb260c37e5ac2e8c881e7f8c0e8737d9ddc52a4cda98e9",
+        "width": 2500,
+        "height": 900
+      },
+      "derivative": {
+        "page_id": 116499215,
+        "description_revision": 916803470,
+        "file_timestamp": "2022-03-29T13:05:15Z",
+        "bytes": 671022,
+        "sha1": "068992dd2d36df2a5d1fa992461c2374a1e26dc6",
+        "sha256": "a48e928bd708a3b35501720d9800c0618f30bdb59971701eb87ebcf0db44303b",
+        "width": 1685,
+        "height": 900
+      },
+      "unvoted_translations_px": [
+        [
+          141,
+          0
+        ],
+        [
+          545,
+          0
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99333,
+        "peak_margin": 0.13049,
+        "minimum_quadrant_ncc": 0.99827,
+        "max_quadrant_mae": 1.51556
+      }
+    },
+    {
+      "scene_id": "commons-113386527-713eaa29",
+      "split_group": "commons-family-f8c652a1475a4b66",
+      "editorial_crop_px": [
+        0,
+        885,
+        3335,
+        2144
+      ],
+      "source": {
+        "page_id": 113386527,
+        "description_revision": 1136448874,
+        "file_timestamp": "2021-12-15T17:35:20Z",
+        "bytes": 4856605,
+        "sha1": "713eaa29f915d7ad4b68f72c659928801452d81a",
+        "sha256": "49637ee7da07d92a6a475d43aa4caff5a576974795557f8fa8ea0be50345bada",
+        "width": 4096,
+        "height": 3072
+      },
+      "derivative": {
+        "page_id": 113386673,
+        "description_revision": 1277039148,
+        "file_timestamp": "2021-12-15T17:37:49Z",
+        "bytes": 3073148,
+        "sha1": "939ba8a01e4d54a9df64e00ffad7d52452df0782",
+        "sha256": "0daf0fac68540f68286fe2d94f4e386300c7a6cdf9cacf9290d2392aa4cd4f29",
+        "width": 3335,
+        "height": 2144
+      },
+      "unvoted_translations_px": [
+        [
+          400,
+          885
+        ],
+        [
+          0,
+          628
+        ],
+        [
+          300,
+          692
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.9788,
+        "peak_margin": 0.11096,
+        "minimum_quadrant_ncc": 0.99955,
+        "max_quadrant_mae": 1.21611
+      }
+    },
+    {
+      "scene_id": "commons-82571577-985cbab5",
+      "split_group": "commons-family-a39471c80c3f69da",
+      "editorial_crop_px": [
+        0,
+        302,
+        4032,
+        1951
+      ],
+      "source": {
+        "page_id": 82571577,
+        "description_revision": 1293141370,
+        "file_timestamp": "2019-09-27T00:53:13Z",
+        "bytes": 3056745,
+        "sha1": "985cbab59bf7ff13f14429e78efe22e32897aad9",
+        "sha256": "998305b767ea8ca4a6668c2648d5421470773ff4f2caed3926ec4db1f6aa5cf4",
+        "width": 4032,
+        "height": 3024
+      },
+      "derivative": {
+        "page_id": 191765721,
+        "description_revision": 1293141378,
+        "file_timestamp": "2026-05-10T23:39:58Z",
+        "bytes": 2327795,
+        "sha1": "4b34d1ec28e309c5ad73a0c663bfb123a260b89e",
+        "sha256": "732238b7d58e3ffefc265663cfcefda84342f464788cbd0479fa60318330b70c",
+        "width": 4032,
+        "height": 1951
+      },
+      "unvoted_translations_px": [
+        [
+          0,
+          68
+        ],
+        [
+          0,
+          536
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.98793,
+        "peak_margin": 0.1334,
+        "minimum_quadrant_ncc": 0.9995,
+        "max_quadrant_mae": 0.83722
+      }
+    },
+    {
+      "scene_id": "commons-58059109-fcee0b9f",
+      "split_group": "commons-family-9c0f5fd57fbad9ec",
+      "editorial_crop_px": [
+        199,
+        350,
+        3072,
+        1954
+      ],
+      "source": {
+        "page_id": 58059109,
+        "description_revision": 1203352887,
+        "file_timestamp": "2017-04-15T23:28:29Z",
+        "bytes": 5527771,
+        "sha1": "fcee0b9f24ff69bc2a98f5b3acadec268168d332",
+        "sha256": "8412eb725cd274e6c7b81a43eee75ed8f3de17f81fccfd4bf51d7ebdb1295035",
+        "width": 3456,
+        "height": 2304
+      },
+      "derivative": {
+        "page_id": 58059135,
+        "description_revision": 1161712577,
+        "file_timestamp": "2017-04-15T23:30:31Z",
+        "bytes": 4721101,
+        "sha1": "70be08c96d31651b75ef3a806f5140b952c6e65f",
+        "sha256": "8e189d87deea8ccd3e1ff8484e1c7b3880302fba01119f4e4f1c110c27ec37c3",
+        "width": 3072,
+        "height": 1954
+      },
+      "unvoted_translations_px": [
+        [
+          0,
+          350
+        ],
+        [
+          384,
+          350
+        ],
+        [
+          199,
+          116
+        ],
+        [
+          0,
+          174
+        ],
+        [
+          384,
+          174
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99337,
+        "peak_margin": 0.16162,
+        "minimum_quadrant_ncc": 0.99974,
+        "max_quadrant_mae": 0.59222
+      }
+    },
+    {
+      "scene_id": "commons-149836358-05a6cac3",
+      "split_group": "commons-family-73e65b17db874fc9",
+      "editorial_crop_px": [
+        0,
+        1375,
+        3023,
+        2240
+      ],
+      "source": {
+        "page_id": 149836358,
+        "description_revision": 1108029978,
+        "file_timestamp": "2024-06-30T14:24:37Z",
+        "bytes": 1569950,
+        "sha1": "05a6cac3b1799c7199c8f028e06e02f033f8e20f",
+        "sha256": "39f9d05e8dccb6a9efec65a31d0fe9bfddf921509165c1c2d9de706ec12e05b8",
+        "width": 3023,
+        "height": 4032
+      },
+      "derivative": {
+        "page_id": 149865209,
+        "description_revision": 1297698276,
+        "file_timestamp": "2024-06-30T16:51:40Z",
+        "bytes": 1138702,
+        "sha1": "3ba78351bf90dd483e3eda4eac399a266d2d192c",
+        "sha256": "70b0e0564c17027450e8d5b632ddcb9041326eb1563e190b8bfbdd1a3b916e7d",
+        "width": 3023,
+        "height": 2240
+      },
+      "unvoted_translations_px": [
+        [
+          0,
+          1106
+        ],
+        [
+          0,
+          1644
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99878,
+        "peak_margin": 0.05875,
+        "minimum_quadrant_ncc": 0.99964,
+        "max_quadrant_mae": 0.53611
+      }
+    },
+    {
+      "scene_id": "commons-32290356-7126ff5d",
+      "split_group": "commons-family-322c4518ee76c50b",
+      "editorial_crop_px": [
+        974,
+        1111,
+        2693,
+        1516
+      ],
+      "source": {
+        "page_id": 32290356,
+        "description_revision": 1302159294,
+        "file_timestamp": "2014-04-20T19:52:39Z",
+        "bytes": 5193860,
+        "sha1": "7126ff5da9a675738de4190c24d52deabe4f4b1b",
+        "sha256": "75d619600ea46578a0c551ab152496eca517675e4b12e6d92074544f6828c571",
+        "width": 4752,
+        "height": 3168
+      },
+      "derivative": {
+        "page_id": 49845744,
+        "description_revision": 1302283924,
+        "file_timestamp": "2016-07-01T17:15:06Z",
+        "bytes": 1788317,
+        "sha1": "111775c163a5421f53810b71ae7817e94d71ae2b",
+        "sha256": "ec29f8ade7aedec7b64a83092c51733371df9d46f94dfdb28ed030d10f9ed940",
+        "width": 2693,
+        "height": 1516
+      },
+      "unvoted_translations_px": [
+        [
+          651,
+          1111
+        ],
+        [
+          1297,
+          1111
+        ],
+        [
+          974,
+          929
+        ],
+        [
+          974,
+          1293
+        ],
+        [
+          732,
+          975
+        ],
+        [
+          1216,
+          1247
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.98958,
+        "peak_margin": 0.10501,
+        "minimum_quadrant_ncc": 0.99967,
+        "max_quadrant_mae": 0.54
+      }
+    },
+    {
+      "scene_id": "commons-146635289-4fe4fa55",
+      "split_group": "commons-family-8085a90479dc3704",
+      "editorial_crop_px": [
+        634,
+        525,
+        1741,
+        1740
+      ],
+      "source": {
+        "page_id": 146635289,
+        "description_revision": 1309830669,
+        "file_timestamp": "2024-03-21T20:31:45Z",
+        "bytes": 1837515,
+        "sha1": "4fe4fa55eebaf7b96925d67f2e42048f14e295be",
+        "sha256": "a0a6f51649228741f2ba380a20c7c2ddf8756d647a15971f103a2361d08a84f5",
+        "width": 3728,
+        "height": 2822
+      },
+      "derivative": {
+        "page_id": 146690765,
+        "description_revision": 1309830661,
+        "file_timestamp": "2024-03-23T16:19:41Z",
+        "bytes": 555492,
+        "sha1": "a65dc681488e74da24ef7a20737c68c2bb4dfe1e",
+        "sha256": "bb5d78093045a261e2cec5000d04c53dcb2a8a7adcacc201aeead49bf2790dd8",
+        "width": 1741,
+        "height": 1740
+      },
+      "unvoted_translations_px": [
+        [
+          425,
+          525
+        ],
+        [
+          843,
+          525
+        ],
+        [
+          634,
+          316
+        ],
+        [
+          634,
+          734
+        ],
+        [
+          477,
+          368
+        ],
+        [
+          791,
+          682
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.98863,
+        "peak_margin": 0.0645,
+        "minimum_quadrant_ncc": 0.99935,
+        "max_quadrant_mae": 1.07444
+      }
+    },
+    {
+      "scene_id": "commons-149094531-6296272f",
+      "split_group": "commons-family-95896a830fabcf61",
+      "editorial_crop_px": [
+        372,
+        0,
+        3060,
+        2296
+      ],
+      "source": {
+        "page_id": 149094531,
+        "description_revision": 1248069024,
+        "file_timestamp": "2024-06-05T11:50:04Z",
+        "bytes": 5429327,
+        "sha1": "6296272f529cbddc8526f05782f00f35ed826034",
+        "sha256": "12ca75dd42d42df6526065a1e9f5810e2f66b969a74e90852688f7625393b5de",
+        "width": 4080,
+        "height": 2296
+      },
+      "derivative": {
+        "page_id": 165657382,
+        "description_revision": 1248068939,
+        "file_timestamp": "2025-05-20T10:38:53Z",
+        "bytes": 3962814,
+        "sha1": "a869e4ce8035c0e7bdb4b73f53df306bfa573940",
+        "sha256": "ed7456ab4f223f7a40871705fb721314983a6e5cfb68daf50279a87f94928260",
+        "width": 3060,
+        "height": 2296
+      },
+      "unvoted_translations_px": [
+        [
+          5,
+          0
+        ],
+        [
+          739,
+          0
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99999,
+        "peak_margin": 0.24023,
+        "minimum_quadrant_ncc": 0.99925,
+        "max_quadrant_mae": 1.41222
+      }
+    },
+    {
+      "scene_id": "commons-157534102-5eb630dc",
+      "split_group": "commons-family-ad7fe09f5a29e4ac",
+      "editorial_crop_px": [
+        320,
+        272,
+        2468,
+        3098
+      ],
+      "source": {
+        "page_id": 157534102,
+        "description_revision": 1287686165,
+        "file_timestamp": "2025-01-04T17:59:59Z",
+        "bytes": 3842812,
+        "sha1": "5eb630dcabdd652a0a8446a80d13913d1ed0ab65",
+        "sha256": "ed25b978605d0b19a7d09d48fcda4a608bdaed17c2050faa87fafda60fd2d04f",
+        "width": 3072,
+        "height": 4080
+      },
+      "derivative": {
+        "page_id": 165544108,
+        "description_revision": 1210758925,
+        "file_timestamp": "2025-05-18T16:58:41Z",
+        "bytes": 2287798,
+        "sha1": "c0b7f968a943159a2bec9537da87f9fd8077bcf1",
+        "sha256": "822d196282c03c1be3689e217d771f15fa1ae5b195dd42504c1dacf6eba4c42e",
+        "width": 2468,
+        "height": 3098
+      },
+      "unvoted_translations_px": [
+        [
+          24,
+          272
+        ],
+        [
+          604,
+          272
+        ],
+        [
+          320,
+          0
+        ],
+        [
+          320,
+          644
+        ],
+        [
+          98,
+          0
+        ],
+        [
+          542,
+          551
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.98187,
+        "peak_margin": 0.14141,
+        "minimum_quadrant_ncc": 1.0,
+        "max_quadrant_mae": 0.0
+      }
+    },
+    {
+      "scene_id": "commons-194304031-2fdcf200",
+      "split_group": "commons-family-7b40b38bb1b350b6",
+      "editorial_crop_px": [
+        899,
+        583,
+        2137,
+        2004
+      ],
+      "source": {
+        "page_id": 194304031,
+        "description_revision": 1311848004,
+        "file_timestamp": "2026-06-22T01:05:33Z",
+        "bytes": 11204598,
+        "sha1": "2fdcf200347aff9418aa86976c4a30df658fb3c0",
+        "sha256": "ad0e0095149aa7055a576e225ac624863775895b5e6dd83c58fbc04128fb2c82",
+        "width": 3881,
+        "height": 2587
+      },
+      "derivative": {
+        "page_id": 198321929,
+        "description_revision": 1300128001,
+        "file_timestamp": "2026-08-28T03:00:16Z",
+        "bytes": 5415281,
+        "sha1": "25ca171c5c993357aa794260b6720c3e758fba53",
+        "sha256": "1e49e07d27f27eac8aee7a18e7c55387f2127ed5c8b7d9829749ccf8e7bfa604",
+        "width": 2137,
+        "height": 2004
+      },
+      "unvoted_translations_px": [
+        [
+          643,
+          583
+        ],
+        [
+          1155,
+          583
+        ],
+        [
+          899,
+          343
+        ],
+        [
+          707,
+          403
+        ],
+        [
+          1091,
+          403
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.98432,
+        "peak_margin": 0.3174,
+        "minimum_quadrant_ncc": 0.99996,
+        "max_quadrant_mae": 0.25444
+      }
+    },
+    {
+      "scene_id": "commons-48261038-7f89aa08",
+      "split_group": "commons-family-9c0f5fd57fbad9ec",
+      "editorial_crop_px": [
+        152,
+        409,
+        2961,
+        1663
+      ],
+      "source": {
+        "page_id": 48261038,
+        "description_revision": 1270075029,
+        "file_timestamp": "2016-04-18T23:16:08Z",
+        "bytes": 7907147,
+        "sha1": "7f89aa08f219e436858873cb57045e2bc3804dd3",
+        "sha256": "8d12c36727d8fa99ebe5a481760bf225568496601b663be05abaaca61d4fc652",
+        "width": 4541,
+        "height": 2550
+      },
+      "derivative": {
+        "page_id": 101207096,
+        "description_revision": 1168924168,
+        "file_timestamp": "2021-03-07T20:56:12Z",
+        "bytes": 3320671,
+        "sha1": "cc95d2298367e7d120323a0a7a51c592bc19b202",
+        "sha256": "7e030b36e2dcc154c1cfbcb8c32ad2e605d4100cab64782f05ce68c07bfdf2e0",
+        "width": 2961,
+        "height": 1663
+      },
+      "unvoted_translations_px": [
+        [
+          507,
+          409
+        ],
+        [
+          152,
+          209
+        ],
+        [
+          152,
+          609
+        ],
+        [
+          0,
+          259
+        ],
+        [
+          418,
+          559
+        ],
+        [
+          0,
+          559
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99406,
+        "peak_margin": 0.02058,
+        "minimum_quadrant_ncc": 0.99996,
+        "max_quadrant_mae": 0.105
+      }
+    },
+    {
+      "scene_id": "commons-43275574-91b0f455",
+      "split_group": "commons-family-6e4ad966ca439d71",
+      "editorial_crop_px": [
+        0,
+        478,
+        5973,
+        3271
+      ],
+      "source": {
+        "page_id": 43275574,
+        "description_revision": 1047913190,
+        "file_timestamp": "2015-09-15T17:08:42Z",
+        "bytes": 3380635,
+        "sha1": "91b0f455d8f7968f26905ee8a73a800573d00242",
+        "sha256": "3f64a13dc765be4c11d04a52809347cfbc0aa7a6bd192db63913a8bbf18b6ce0",
+        "width": 5973,
+        "height": 3972
+      },
+      "derivative": {
+        "page_id": 89579692,
+        "description_revision": 1214800444,
+        "file_timestamp": "2020-04-29T05:18:33Z",
+        "bytes": 2857218,
+        "sha1": "29c0d42ecda73d0822ec20246ce7abe0d70d786b",
+        "sha256": "6a8f0cb2032ae164703954f6970f730c8d7f488e7886bee559c08d98ec718c1f",
+        "width": 5973,
+        "height": 3271
+      },
+      "unvoted_translations_px": [
+        [
+          0,
+          85
+        ],
+        [
+          0,
+          701
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99799,
+        "peak_margin": 0.2886,
+        "minimum_quadrant_ncc": 0.99941,
+        "max_quadrant_mae": 1.04389
+      }
+    },
+    {
+      "scene_id": "commons-149503808-7562b594",
+      "split_group": "commons-family-f8c652a1475a4b66",
+      "editorial_crop_px": [
+        0,
+        1136,
+        3352,
+        1978
+      ],
+      "source": {
+        "page_id": 149503808,
+        "description_revision": 1008222986,
+        "file_timestamp": "2024-06-18T14:59:33Z",
+        "bytes": 4515511,
+        "sha1": "7562b59427223046ee9d4f84e0a2259ef5da8212",
+        "sha256": "1e9f9a8aeec547fdd75e8e668d7b1aaf5c6767a83b6ddf3d6e8e1a1af504f534",
+        "width": 4624,
+        "height": 3472
+      },
+      "derivative": {
+        "page_id": 149503898,
+        "description_revision": 1008227043,
+        "file_timestamp": "2024-06-18T15:02:59Z",
+        "bytes": 2405120,
+        "sha1": "6830a21743288fc4e3ba50d38d2bd0ecd12233d0",
+        "sha256": "2d43e75ef7af7d857801e72fffdcb34478590b2359fbc47563e2f77400152706",
+        "width": 3352,
+        "height": 1978
+      },
+      "unvoted_translations_px": [
+        [
+          402,
+          1136
+        ],
+        [
+          0,
+          899
+        ],
+        [
+          0,
+          1373
+        ],
+        [
+          302,
+          1314
+        ],
+        [
+          302,
+          958
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99547,
+        "peak_margin": 0.05348,
+        "minimum_quadrant_ncc": 1.0,
+        "max_quadrant_mae": 0.0
+      }
+    },
+    {
+      "scene_id": "commons-150153499-86d5cd76",
+      "split_group": "commons-family-9f1599c37aaf1c57",
+      "editorial_crop_px": [
+        0,
+        80,
+        649,
+        435
+      ],
+      "source": {
+        "page_id": 150153499,
+        "description_revision": 1052790314,
+        "file_timestamp": "2024-07-09T00:08:42Z",
+        "bytes": 568274,
+        "sha1": "86d5cd76f2571e1fb278e73b624540d0e1b9923e",
+        "sha256": "27d3a848a2bf1816f5782179b730ea3e7088bafae3c42950433b60c70c2f9695",
+        "width": 1200,
+        "height": 908
+      },
+      "derivative": {
+        "page_id": 161574408,
+        "description_revision": 1178559582,
+        "file_timestamp": "2025-03-09T20:14:33Z",
+        "bytes": 110311,
+        "sha1": "1bf353a34d6e52edf14e0e7b004cb555231bc646",
+        "sha256": "12ddaa4450f36af6ca53b72e8793b7e545d6289345a5a11dc81c21ac0a12b74f",
+        "width": 649,
+        "height": 435
+      },
+      "unvoted_translations_px": [
+        [
+          78,
+          80
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          132
+        ],
+        [
+          58,
+          119
+        ],
+        [
+          58,
+          41
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.98768,
+        "peak_margin": 0.15116,
+        "minimum_quadrant_ncc": 1.0,
+        "max_quadrant_mae": 0.0
+      }
+    },
+    {
+      "scene_id": "commons-186674292-3c2d8b68",
+      "split_group": "commons-family-2b43e8dfa6783c7a",
+      "editorial_crop_px": [
+        434,
+        188,
+        1053,
+        795
+      ],
+      "source": {
+        "page_id": 186674292,
+        "description_revision": 1247132498,
+        "file_timestamp": "2026-03-22T03:55:42Z",
+        "bytes": 1217731,
+        "sha1": "3c2d8b68003f6293ffbcc480d5aafd03e8762eb9",
+        "sha256": "98080925eda0c99326a6f078eb857c86e6a55cd63eae5ce7d4ccb729ecb6537d",
+        "width": 2268,
+        "height": 1694
+      },
+      "derivative": {
+        "page_id": 195596818,
+        "description_revision": 1247152425,
+        "file_timestamp": "2026-07-13T02:09:31Z",
+        "bytes": 299240,
+        "sha1": "1927ca71b791e66fedcadb3fc3bcbd4ea3333b6f",
+        "sha256": "63666730340b83f1cedcd1bf1c35c22467a196bcae23c34eff6e2d32a790c055",
+        "width": 1053,
+        "height": 795
+      },
+      "unvoted_translations_px": [
+        [
+          308,
+          188
+        ],
+        [
+          560,
+          188
+        ],
+        [
+          434,
+          93
+        ],
+        [
+          434,
+          283
+        ],
+        [
+          339,
+          116
+        ],
+        [
+          529,
+          260
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.99105,
+        "peak_margin": 0.11881,
+        "minimum_quadrant_ncc": 0.9997,
+        "max_quadrant_mae": 0.14111
+      }
+    },
+    {
+      "scene_id": "commons-135640618-3c5ede38",
+      "split_group": "commons-family-9c0f5fd57fbad9ec",
+      "editorial_crop_px": [
+        102,
+        23,
+        5525,
+        2471
+      ],
+      "source": {
+        "page_id": 135640618,
+        "description_revision": 1132989875,
+        "file_timestamp": "2023-08-07T06:24:34Z",
+        "bytes": 18783263,
+        "sha1": "3c5ede385d251c6a4ba8c98d901354a5959a445e",
+        "sha256": "e9583aae7909573b557828f22db1f7c513f266549662aa6e5b2d83edf170b49e",
+        "width": 10247,
+        "height": 2762
+      },
+      "derivative": {
+        "page_id": 180178941,
+        "description_revision": 1197834101,
+        "file_timestamp": "2025-12-18T01:17:12Z",
+        "bytes": 11087947,
+        "sha1": "c013bf1ebd3f23dd1e0623d668123a51c089d334",
+        "sha256": "132f04368e7f9964c617c1ae660aaff27f389d85862029b891a46048391caa9e",
+        "width": 5525,
+        "height": 2471
+      },
+      "unvoted_translations_px": [
+        [
+          765,
+          23
+        ],
+        [
+          102,
+          291
+        ],
+        [
+          599,
+          245
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.95516,
+        "peak_margin": 0.19165,
+        "minimum_quadrant_ncc": 0.99995,
+        "max_quadrant_mae": 0.24444
+      }
+    },
+    {
+      "scene_id": "commons-44954498-f1e305a0",
+      "split_group": "commons-family-b6de7157dfd939b0",
+      "editorial_crop_px": [
+        1784,
+        707,
+        1267,
+        1086
+      ],
+      "source": {
+        "page_id": 44954498,
+        "description_revision": 1008237284,
+        "file_timestamp": "2015-11-12T06:17:00Z",
+        "bytes": 2423453,
+        "sha1": "f1e305a0ca4d7072e7082a6a4c5569752463be1d",
+        "sha256": "e3aba3a8b4aa75b844e949f6cbe949c580eb0cd3d34329b7ca1399543bdcb795",
+        "width": 3051,
+        "height": 1793
+      },
+      "derivative": {
+        "page_id": 161512713,
+        "description_revision": 1082515412,
+        "file_timestamp": "2025-03-09T01:33:15Z",
+        "bytes": 868118,
+        "sha1": "554c642c5995d6cdb12557ec6e05742107beae84",
+        "sha256": "88118e50e7a65f4db78d1ecaabdff0d39428a82d1e871d02ffac76251978fa6f",
+        "width": 1267,
+        "height": 1086
+      },
+      "unvoted_translations_px": [
+        [
+          1632,
+          707
+        ],
+        [
+          1784,
+          577
+        ],
+        [
+          1670,
+          609
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.96443,
+        "peak_margin": 0.11574,
+        "minimum_quadrant_ncc": 0.99884,
+        "max_quadrant_mae": 1.13667
+      }
+    },
+    {
+      "scene_id": "commons-131524767-f291f0dd",
+      "split_group": "commons-family-f8c652a1475a4b66",
+      "editorial_crop_px": [
+        1118,
+        914,
+        2524,
+        1610
+      ],
+      "source": {
+        "page_id": 131524767,
+        "description_revision": 789381425,
+        "file_timestamp": "2023-05-04T15:59:31Z",
+        "bytes": 4512071,
+        "sha1": "f291f0dd68bbcd0a33c1505a1ca8498a7b5b96f4",
+        "sha256": "3e52246a58960c087a13534a780b75ded1c484be3ccaf252df867f49dfd5d25c",
+        "width": 4000,
+        "height": 3000
+      },
+      "derivative": {
+        "page_id": 131524789,
+        "description_revision": 789381427,
+        "file_timestamp": "2023-05-04T16:00:07Z",
+        "bytes": 1452556,
+        "sha1": "58dd70bba2331aa5b5c430dd750ee8facde1aa5e",
+        "sha256": "717e4ccbdcdf7b5ca0d37ffbc700ffc64f65650479dd10d9b5569a8e0500c90f",
+        "width": 2524,
+        "height": 1610
+      },
+      "unvoted_translations_px": [
+        [
+          815,
+          914
+        ],
+        [
+          1421,
+          914
+        ],
+        [
+          1118,
+          721
+        ],
+        [
+          1118,
+          1107
+        ],
+        [
+          891,
+          769
+        ],
+        [
+          1345,
+          1059
+        ]
+      ],
+      "quality": {
+        "coarse_ncc": 0.95797,
+        "peak_margin": 0.136,
+        "minimum_quadrant_ncc": 0.99256,
+        "max_quadrant_mae": 0.82944
+      }
+    }
+  ]
+}

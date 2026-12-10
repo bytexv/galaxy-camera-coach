@@ -1,0 +1,220 @@
+{
+  "label_source": "FCDB human majority / independently licensed Open Images pixels",
+  "model": null,
+  "fit_status": "no eligible training rows; released behavior retained",
+  "ridge": 0.15,
+  "fallback_margin": 0.35,
+  "partition": {
+    "train": {
+      "pairs": 70,
+      "scenes": 28,
+      "groups": 28,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 70
+    },
+    "validation": {
+      "pairs": 10,
+      "scenes": 4,
+      "groups": 4,
+      "eligible": 3,
+      "pair_accuracy": {
+        "baseline": 0.65,
+        "learned": 0.65,
+        "guarded": 0.65
+      },
+      "scene_accuracy": {
+        "baseline": 0.59375,
+        "learned": 0.59375,
+        "guarded": 0.59375
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 7
+    },
+    "test": {
+      "pairs": 2,
+      "scenes": 2,
+      "groups": 2,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 2
+    }
+  },
+  "test_eligible": {
+    "pairs": 0,
+    "scenes": 0,
+    "groups": 0
+  },
+  "test_paired_scene_delta_95pct": [
+    0.0,
+    0.0
+  ],
+  "test_slices": {
+    "coach_scene/Architectural lines": {
+      "pairs": 1,
+      "scenes": 1,
+      "groups": 1,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 1
+    },
+    "coach_scene/Long horizontal": {
+      "pairs": 1,
+      "scenes": 1,
+      "groups": 1,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 1
+    },
+    "eligibility/non_translation_cost_path": {
+      "pairs": 1,
+      "scenes": 1,
+      "groups": 1,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 1
+    },
+    "eligibility/safety_gate": {
+      "pairs": 1,
+      "scenes": 1,
+      "groups": 1,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 1
+    },
+    "feature/horizontal": {
+      "pairs": 1,
+      "scenes": 1,
+      "groups": 1,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 1
+    },
+    "feature/region": {
+      "pairs": 1,
+      "scenes": 1,
+      "groups": 1,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 1
+    },
+    "lighting/middle": {
+      "pairs": 2,
+      "scenes": 2,
+      "groups": 2,
+      "eligible": 0,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.5,
+        "guarded": 0.5
+      },
+      "overrides": 0,
+      "improved": 0,
+      "regressed": 0,
+      "baseline_ties": 2
+    }
+  }
+}

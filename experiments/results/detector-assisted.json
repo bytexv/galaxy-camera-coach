@@ -1,0 +1,125 @@
+{
+  "margin": 0.35,
+  "ridge": 0.15,
+  "human_leave_one_group_out": {
+    "all": {
+      "pairs": 82,
+      "scenes": 34,
+      "groups": 34,
+      "eligible": 8,
+      "pair_accuracy": {
+        "baseline": 0.524390243902439,
+        "learned": 0.4878048780487805,
+        "guarded": 0.5121951219512195
+      },
+      "scene_accuracy": {
+        "baseline": 0.5147058823529411,
+        "learned": 0.47058823529411764,
+        "guarded": 0.5073529411764706
+      },
+      "overrides": 1,
+      "improved": 0,
+      "regressed": 1,
+      "baseline_ties": 74
+    },
+    "eligible_only": {
+      "pairs": 8,
+      "scenes": 6,
+      "groups": 6,
+      "eligible": 8,
+      "pair_accuracy": {
+        "baseline": 0.75,
+        "learned": 0.375,
+        "guarded": 0.625
+      },
+      "scene_accuracy": {
+        "baseline": 0.75,
+        "learned": 0.3333333333333333,
+        "guarded": 0.5833333333333334
+      },
+      "overrides": 1,
+      "improved": 0,
+      "regressed": 1,
+      "baseline_ties": 0
+    },
+    "reason_counts": {
+      "non_translation_cost_path": 40,
+      "safety_gate": 24,
+      "no_stable_anchor": 10,
+      "eligible": 8
+    },
+    "guarded_minus_release_scene_macro_95pct": [
+      -0.022058823529411766,
+      0.0
+    ]
+  },
+  "editorial_external": {
+    "all": {
+      "pairs": 118,
+      "scenes": 28,
+      "groups": 17,
+      "eligible": 2,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.4915254237288136,
+        "guarded": 0.4915254237288136
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.49404761904761907,
+        "guarded": 0.49404761904761907
+      },
+      "overrides": 1,
+      "improved": 0,
+      "regressed": 1,
+      "baseline_ties": 116
+    },
+    "eligible_only": {
+      "pairs": 2,
+      "scenes": 2,
+      "groups": 1,
+      "eligible": 2,
+      "pair_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.0,
+        "guarded": 0.0
+      },
+      "scene_accuracy": {
+        "baseline": 0.5,
+        "learned": 0.0,
+        "guarded": 0.0
+      },
+      "overrides": 1,
+      "improved": 0,
+      "regressed": 1,
+      "baseline_ties": 0
+    },
+    "reason_counts": {
+      "safety_gate": 22,
+      "non_translation_cost_path": 65,
+      "no_stable_anchor": 29,
+      "eligible": 2
+    },
+    "guarded_minus_release_scene_macro_95pct": [
+      -0.021739130434782608,
+      0.0
+    ]
+  },
+  "editorial_weights_fit": "fixed human training split only",
+  "human_fit_pairs": 3,
+  "human_fit_scenes": 2,
+  "weights": {
+    "center_dist_x": -0.14802146738838573,
+    "center_dist_y": 8.666770871850396,
+    "third_dist_x": -9.42664946652298,
+    "third_dist_y": 12.127598225291996,
+    "room_x": 0.14802145232961172,
+    "room_y": 4.711313422488192,
+    "anchor_y": -4.469194230280574,
+    "symmetry_center": -0.7398695550514501,
+    "side_contrast_dx": 2.3832533051836595,
+    "vertical_contrast_dy": 14.110509059382212,
+    "motion_x": 0.0,
+    "motion_y": 0.0
+  }
+}
