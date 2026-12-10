@@ -1,0 +1,52 @@
+Stillpoint runtime components
+
+AndroidX is distributed by the Android Open Source Project. Kotlin, its standard libraries, coroutines and annotations are distributed by JetBrains and the Kotlin contributors. Google distributes LiteRT, AutoValue and the Guava ListenableFuture API. These libraries use Apache License 2.0. The included license files retain the original CameraX and LiteRT distribution notices, including LiteRT’s Caffe acknowledgment. CameraX also identifies libyuv under BSD terms.
+
+Apache-2.0.txt        Apache license text
+CameraX-LICENSE.txt   Unmodified notice from the CameraX AARs
+LiteRT-LICENSE.txt    Unmodified license from the LiteRT and LiteRT API AARs
+Native-notices.txt    Native component source links and additional author notices
+MODEL.txt             Detector model attribution and digest
+
+The following are Maven coordinates from the release runtime classpath. Each row lists a group, the resolved version and the included modules.
+
+androidx.activity 1.9.3   activity
+androidx.annotation 1.4.1   annotation-experimental
+androidx.annotation 1.6.0   annotation-jvm
+androidx.appcompat 1.1.0   appcompat-resources, appcompat
+androidx.arch.core 2.2.0   core-common, core-runtime
+androidx.camera 1.4.2   camera-camera2, camera-core, camera-lifecycle, camera-video, camera-view
+androidx.collection 1.1.0   collection
+androidx.concurrent 1.1.0   concurrent-futures-ktx, concurrent-futures
+androidx.core 1.13.0   core-ktx, core
+androidx.cursoradapter 1.0.0   cursoradapter
+androidx.customview 1.0.0   customview
+androidx.drawerlayout 1.0.0   drawerlayout
+androidx.exifinterface 1.3.2   exifinterface
+androidx.fragment 1.1.0   fragment
+androidx.interpolator 1.0.0   interpolator
+androidx.lifecycle 2.6.2   lifecycle-common, lifecycle-livedata-core, lifecycle-livedata, lifecycle-runtime, lifecycle-viewmodel-savedstate, lifecycle-viewmodel
+androidx.loader 1.0.0   loader
+androidx.profileinstaller 1.3.1   profileinstaller
+androidx.savedstate 1.2.1   savedstate
+androidx.startup 1.1.1   startup-runtime
+androidx.tracing 1.2.0   tracing-ktx, tracing
+androidx.vectordrawable 1.1.0   vectordrawable-animated, vectordrawable
+androidx.versionedparcelable 1.1.1   versionedparcelable
+androidx.viewpager 1.0.0   viewpager
+com.google.ai.edge.litert 1.4.2   litert-api, litert
+com.google.auto.value 1.6.3   auto-value-annotations
+com.google.guava 1.0   listenablefuture
+org.jetbrains.kotlin 1.8.22   kotlin-stdlib-common, kotlin-stdlib
+org.jetbrains.kotlin 1.8.20   kotlin-stdlib-jdk7, kotlin-stdlib-jdk8
+org.jetbrains.kotlinx 1.7.3   kotlinx-coroutines-android, kotlinx-coroutines-core-jvm
+org.jetbrains 23.0.0   annotations
+
+Official source projects
+https://android.googlesource.com/platform/frameworks/support/
+https://github.com/google-ai-edge/LiteRT
+https://github.com/google/auto
+https://github.com/google/guava
+https://github.com/JetBrains/kotlin
+https://github.com/Kotlin/kotlinx.coroutines
+https://github.com/JetBrains/java-annotations

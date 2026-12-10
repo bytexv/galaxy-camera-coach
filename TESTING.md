@@ -1,0 +1,37 @@
+# Release checks · Stillpoint 1.0.0
+
+This is a signed sideload test release. All Android checks below used emulators with synthetic camera scenes. Physical Samsung phones, foldable hinges and a Play Store distribution build have not been validated.
+
+## Tested devices
+
+| Environment | Results observed | Limits |
+| --- | --- | --- |
+| Android 15 / API 35, ARM64, 4 KB pages | Fresh install, launcher, camera denial → Studio → camera grant, live movement cue and target, portrait and landscape controls, drawer dismissal and persistence, capability-aware Pro UI, original JPEG, vertical H.264 recording and separate edited JPEG. Camera and Studio also ran in airplane mode with Wi-Fi off. | The emulated camera exposes a small set of sizes and zooms. Its frame rates and latencies do not predict Galaxy performance. |
+| Android 13 / API 33, ARM64, Google APIs | Fresh install and rear shutter produced a 1280 × 960 JPEG with portrait EXIF orientation. The front synthetic camera produced two portrait H.264 clips, silent and with AMR-NB audio. The final silent clip decoded all 147 frames (5.27 s, about 27.9 fps), and the mic-enabled file decoded 59 frames (4.84 s, about 12.4 fps). Android Photos also opened the original JPEG and played the mic-enabled MP4 offline. | The synthetic rear camera reported non-increasing timestamps and the AVC encoder finalized a test clip without valid data. |
+| Android 10 / API 29, ARM64, AOSP, rear emulated camera only | Permission denial/recovery, Studio, live guide, rotation, unavailable front switch, manual ISO/shutter/focus request acceptance, return to Auto and silent mode after mic denial. Severe thermal override paused coaching and left the shutter available. Reset restored coaching. | Rear JPEG capture crashed the emulator's native camera provider during thumbnail compression with coaching both on and off. Its AVC encoder rejected input in portrait and landscape, including capture-only retries. The app recovered its controls and reported failure. No JPEG or playable MP4 from this emulator's camera. Studio export from a test image worked. |
+| Galaxy S26 Ultra, other S-series, A-series, Z Flip and Z Fold | Physical acceptance pending. | Use the checklist below. Actual cameras, frame rates, manual ranges, zoom, intermediate lenses and stabilization depend on the camera provider. |
+
+The final signed API 35 build produced 1280 × 960 encoded JPEGs with coaching both on and off. The portrait Studio export was 960 × 1280 with orientation applied. Gallery readback verified the original hashes were unchanged. The final silent rear clips displayed at 720 × 1280. With coaching enabled the encoder wrote upright pixels and averaged 16.5 fps. With coaching off it wrote 1280 × 720 plus a −90° display tag and averaged 21.9 fps. These short recordings used the same synthetic room. Timing varied between runs.
+
+On the API 35 software-rendered emulator, an eight-second static live-view sample of the polished UI recorded a median app frame time of 38 ms and a 95th percentile of 61 ms; a second sample with the Original look recorded 32 ms and 73 ms respectively. These are Android UI rendering measurements, separate from camera or encoded video frame rates. This configuration missed 60 Hz frame deadlines. Physical frame pacing remains an acceptance item.
+
+## Automated checks
+
+- **44 JVM tests on the release variant.** Twenty-nine cover target acquisition, dwell and hysteresis, current-view preference, cuts, no subject, competing subjects, near-edge subjects, moving subjects, tap override, direction, lines, localized clipping, sensitivity and scene/grade stability. Five cover preview sampling, rotations, mirrored coordinates, chroma strides and thermal/cadence limits. Two cover short-term tracking and four each cover color transforms and cryptographic receipts.
+- **Six Android instrumentation tests on API 35.** These exercised the actual bundled CPU model on a blank scene and a real cat fixture, Studio comparison/recreation, multi-tool rendering and saved pixels, gallery export recovery, original-byte retention, local Keystore receipt signatures, media-provider URI aliases, derivative identity and altered content. An earlier five-test suite passed on API 29 before the additional editor controls were added. The polished build passed all seven instrumentation tests on API 33, including the new Studio window-geometry, 48 dp target, reduced-motion and contrast checks.
+- **Release lint and static packaging.** Android lint completed without errors. The APK is signed using APK Signature Scheme v3. ZIP alignment passed `zipalign -c -P 16 4`. Native libraries were inspected for 16 KB ELF load-segment alignment. No 16 KB device was used. The APK includes ARM64, ARMv7, x86 and x86-64 libraries.
+- **Permissions and privacy.** Inspection of the release manifest showed camera, optional audio and AndroidX's app-private signature receiver permission. No Internet, location, gallery-wide read or external storage write permission. The model and code are included in the APK.
+- **Desktop verifier.** Verified a signed file/receipt pair and rejection of modified media using Python 3 and OpenSSL. A pinned signer fingerprint is needed when a verifier wishes to identify a trusted installation.
+
+The optional positive detector test reads `animal-fixture.jpg` from the target app's external files directory. For the reported run, a local copy of [Google Coral's pinned test photograph](https://github.com/google-coral/test_data/blob/104342d2d3480b3e66203073dac24f4e2dbb4c41/cat_720p.jpg) was supplied to the emulator. The photograph is excluded from the app and source tree.
+
+## On-phone acceptance checklist
+
+1. Verify the APK checksum. Install and open Stillpoint. Deny camera once, open Studio, then return and allow the camera.
+2. Try a featureless wall, a person or object near an edge, two subjects, a long straight edge and a centered subject. Tap your intended detail. Pan gently and check that the cue and reticle settle. Turn coaching and the grid off and on.
+3. Shoot the same scene with coaching on and off. Check dimensions, framing, sharpness and EXIF in Gallery. Turn the phone and try front/back and the available zoom steps. Compare preview framing against the actual saved original.
+4. Try Auto, then Pro on each lens. Verify which ISO, time and focus controls are available and check EXIF where provided. Return to Auto. Compare capture performance with the phone's stock camera in daylight and low light.
+5. Record portrait and landscape video, with the microphone denied and then enabled. Play each clip. Inspect display orientation, frame rate and audio streams. Switch quality while idle. Try leaving and reopening the app during a recording and confirm the saved result in Gallery.
+6. Open Studio, adjust a look and its intensity, compare against the original, apply an adjustment, an effect or a matte, and save. Check that the original and the new copy can both be opened after restarting the app.
+7. Enable Dev Mode before a capture. Inspect and export its receipt, verify its signature and digest, then repeat on an edited copy. A changed file must fail its original receipt. For a portable check, use `python3 tools/verify_receipt.py MEDIA RECEIPT --trusted-key-sha256 FINGERPRINT`.
+8. Check larger text, TalkBack, one-handed reach, split-screen/fold transitions and sustained thermal behavior on the intended phone. Measure battery, capture quality and long-recording recovery on real hardware before a production rollout.

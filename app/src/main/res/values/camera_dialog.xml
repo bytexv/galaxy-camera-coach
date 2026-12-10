@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Stillpoint.CameraDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FFC471</item>
+        <item name="android:colorBackgroundFloating">#252526</item>
+        <item name="android:windowBackground">#252526</item>
+        <item name="android:textColorPrimary">#F5F5ED</item>
+        <item name="android:textColorSecondary">#C2C0BA</item>
+    </style>
+</resources>

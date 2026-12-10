@@ -1,0 +1,9 @@
+EfficientDet-Lite0, TensorFlow Authors.
+Source (unchanged TF Lite binary, version 1)
+https://www.kaggle.com/models/tensorflow/efficientdet/tfLite/lite0-detection-metadata/1
+License: Apache License 2.0 (included alongside this notice).
+SHA-256: 2e04c53bfeac0ac2a30c057c7e2a777594ce39baaac35a92f74fb1e8c4fc4e0b
+The COCO class labels are embedded in the model.
+Standalone LiteRT by Google runs inference entirely on the device.
+AndroidX CameraX and AndroidX Activity are from the Android Open Source Project (Apache-2.0).
+This app does not bundle training images.

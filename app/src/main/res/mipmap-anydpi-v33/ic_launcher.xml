@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/stillpoint_ink" />
+    <foreground android:drawable="@drawable/stillpoint_mark" />
+    <monochrome android:drawable="@drawable/stillpoint_mark" />
+</adaptive-icon>
